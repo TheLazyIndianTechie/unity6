@@ -1,0 +1,91 @@
+{
+  "iteration": 1,
+  "evals": [
+    {
+      "eval_id": 0,
+      "eval_name": "check-installed-editors",
+      "prompt": "Use the unity CLI to list all installed Unity editors on this machine. Parse the output and report which versions are available, their locations, and architectures.",
+      "assertions": [
+        {
+          "id": "unity-cli-available",
+          "name": "Unity CLI is available",
+          "description": "The unity command can be executed and responds to --help"
+        },
+        {
+          "id": "editors-command-works",
+          "name": "Editors list command works",
+          "description": "unity editors --installed returns valid output (JSON or human-readable)"
+        },
+        {
+          "id": "version-detected",
+          "name": "At least one version detected",
+          "description": "Output contains at least one installed editor entry with version number"
+        },
+        {
+          "id": "json-parsing-ready",
+          "name": "JSON format available",
+          "description": "unity editors --installed --json produces valid JSON output with 'data' array containing editor objects"
+        }
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "create-urp-project",
+      "prompt": "Create a new Unity project called 'UnitySkillsTest' at /Volumes/ExtDev/GameDev/Unity/UnitySkillsTest using the URP template. Use the installed version of Unity 6 on this machine. The project should be ready to open and use the Universal Render Pipeline.",
+      "assertions": [
+        {
+          "id": "project-dir-created",
+          "name": "Project directory created",
+          "description": "Directory /Volumes/ExtDev/GameDev/Unity/UnitySkillsTest exists"
+        },
+        {
+          "id": "project-settings-exists",
+          "name": "ProjectSettings folder exists",
+          "description": "ProjectSettings/ subdirectory exists (required for valid Unity project)"
+        },
+        {
+          "id": "version-file-present",
+          "name": "ProjectVersion.txt present",
+          "description": "ProjectSettings/ProjectVersion.txt exists with editor version"
+        },
+        {
+          "id": "packages-manifest-exists",
+          "name": "Packages/manifest.json exists",
+          "description": "Project has Packages/manifest.json (indicates template was applied)"
+        },
+        {
+          "id": "urp-configured",
+          "name": "URP configured in project",
+          "description": "Packages/manifest.json or log output confirms URP (Universal Render Pipeline) is configured"
+        }
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "install-pipeline-package",
+      "prompt": "After creating the Unity project, install the Pipeline package to it using the unity CLI. Verify that the package was installed by listing the pipeline status for that project.",
+      "assertions": [
+        {
+          "id": "pipeline-install-command-executed",
+          "name": "Pipeline install command executed",
+          "description": "unity pipeline install --project-path command was invoked without errors"
+        },
+        {
+          "id": "pipeline-list-responds",
+          "name": "Pipeline list responds",
+          "description": "unity pipeline list returns output (JSON or human-readable)"
+        },
+        {
+          "id": "package-installed-status",
+          "name": "Package installation confirmed",
+          "description": "Output indicates Pipeline package is installed (no 'not installed' or similar message)"
+        },
+        {
+          "id": "project-recognized",
+          "name": "Project recognized by CLI",
+          "description": "Pipeline commands recognize the project path and return valid project information"
+        }
+      ]
+    }
+  ]
+}

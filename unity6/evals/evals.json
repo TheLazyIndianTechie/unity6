@@ -1,0 +1,26 @@
+{
+  "skill_name": "unity6",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "check-installed-editors",
+      "prompt": "Use the unity CLI to list all installed Unity editors on this machine. Parse the output and report which versions are available, their locations, and architectures.",
+      "expected_output": "JSON-formatted list of installed editors with version, location, and architecture fields; at least one 6.x editor should be listed",
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "create-urp-project",
+      "prompt": "Create a new Unity project called 'UnitySkillsTest' at /Volumes/ExtDev/GameDev/Unity/UnitySkillsTest using the URP template. Use the installed version of Unity 6 on this machine. The project should be ready to open and use the Universal Render Pipeline.",
+      "expected_output": "Project directory created at specified path; ProjectSettings/ProjectVersion.txt exists and contains the editor version; Packages/manifest.json configured for URP",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "install-pipeline-package",
+      "prompt": "After creating the Unity project, install the Pipeline package to it using the unity CLI. Verify that the package was installed by listing the pipeline status for that project.",
+      "expected_output": "Pipeline package installed successfully; 'unity pipeline list' output shows the project with Pipeline package status; no errors in output",
+      "files": []
+    }
+  ]
+}
