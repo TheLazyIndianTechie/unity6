@@ -5,7 +5,7 @@
 [![CodeQL Analysis](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Automate Unity 6 project setup, package management, native `com.unity.pipeline` C# command registration (`[CliCommand]`), live REPL C# code evaluation (`unity command eval`), test runner execution, build automation, profiling, log diagnostics, and CI/CD workflows using the modern `unity` CLI.
+Automate Unity 6 project setup, package management, native `com.unity.pipeline` C# command registration (`[CliCommand]`), Model Context Protocol (`unity mcp`) server integration, live Editor status monitoring (`unity status`), test runner execution, build automation, profiling, and CI/CD workflows using the modern `unity` CLI.
 
 ## Quick Install
 
@@ -18,8 +18,10 @@ npx skills add TheLazyIndianTechie/unity6
 ✅ **Editor Management** — List and detect installed Unity 6 editors (`unity editors --installed --json`)  
 ✅ **Project Creation** — Provision projects with template selection (URP, 2D, HDRP)  
 ✅ **Pipeline & Package Setup** — Install Unity Pipeline package & manage `Packages/manifest.json`  
-✅ **Live C# Code Evaluation (`unity command eval`)** — Execute live C# code directly in running Editor instances  
+✅ **Model Context Protocol (`unity mcp`)** — Configure native MCP server for Antigravity, Claude, and agent clients (`unity mcp configure antigravity`)  
+✅ **Command Execution (`unity command`)** — Trigger native commands on connected Editor or Player runtime processes (`--runtime <name>`)  
 ✅ **Native `[CliCommand]` Attributes** — Expose C# static methods as terminal commands via `Unity.Pipeline.Commands`  
+✅ **Live Status Monitoring (`unity status`)** — Inspect connected Editor PIDs, ports, and project states  
 ✅ **Automated Testing** — Run EditMode & PlayMode unit/integration test suites (`unity test`)  
 ✅ **Headless Build Automation** — Build binaries across targets (macOS, Windows, Android, iOS, WebGL) (`unity build`)  
 ✅ **Profiling & Optimization** — Native memory snapshots (`unity command profile-snapshot`) and profiler log analysis  
@@ -29,13 +31,13 @@ npx skills add TheLazyIndianTechie/unity6
 
 ## Quick Start
 
-### 1. Native Pipeline Commands & Live Eval
+### 1. MCP Configuration & Command Execution
 ```bash
-# Evaluate C# expression directly in running Editor
-unity command eval "return Application.version;"
+# Configure Antigravity MCP Server
+unity mcp configure antigravity
 
-# Run C# script file live in Editor
-unity command eval_file "path/to/script.cs"
+# Check live Editor connection status
+unity status --json
 
 # Invoke custom C# method registered with [CliCommand]
 unity command profile-analyze --platform Mobile
@@ -55,12 +57,7 @@ unity command profile-analyze --platform Mobile
 
 ## Documentation
 
-See [SKILL.md](unity6/SKILL.md) for detailed instructions, native `[CliCommand]` attributes, `unity command eval` syntax, build targets, and CI/CD best practices.
-
-## Resources & C# Scripts
-
-- `unity6/resources/Editor/PipelineProfilerCommands.cs` — C# `[CliCommand]` methods for RAM & memory diagnostics
-- `unity6/resources/Editor/PipelineSettingsCommands.cs` — C# `[CliCommand]` methods for ColorSpace configuration
+See [SKILL.md](unity6/SKILL.md) for detailed instructions, MCP setup, native `[CliCommand]` attributes, `unity command` options, build targets, and CI/CD best practices.
 
 ## License
 
