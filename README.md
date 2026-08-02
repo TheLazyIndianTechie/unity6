@@ -1,6 +1,9 @@
 # Unity6 Skill
 
 [![skills.sh](https://skills.sh/b/TheLazyIndianTechie/unity6)](https://skills.sh/TheLazyIndianTechie/unity6)
+[![Validation Workflow](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/validate.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/validate.yml)
+[![CodeQL Analysis](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Automate Unity 6 project setup workflows using the modern `unity` CLI. This skill enables agents to initialize new Unity projects end-to-end: check available editors, create projects from templates, install the Pipeline package, and verify the build environment.
 
@@ -65,11 +68,19 @@ Test cases and assertions in `unity6/evals/` — run manually with `unity` CLI o
 - Advanced editor commands (asset/scene manipulation)
 - Project lifecycle management (close/quit editors)
 
+## Quality & Security
+
+- **Automated Validation** — GitHub Actions validates SKILL.md structure and JSON evals on every commit
+- **CodeQL Security** — Weekly static analysis across supported languages
+- **Dependabot** — Automated dependency updates for GitHub Actions
+- **Security Policy** — See [SECURITY.md](SECURITY.md) for vulnerability reporting
+
 ## Support
 
 - **GitHub:** [TheLazyIndianTechie/unity6](https://github.com/TheLazyIndianTechie/unity6)
 - **skills.sh:** [View on skills.sh](https://skills.sh/TheLazyIndianTechie/unity6)
+- **Issues:** [Report bugs or request features](https://github.com/TheLazyIndianTechie/unity6/issues)
 
 ## License
 
-MIT
+MIT — See [LICENSE](LICENSE) for details
