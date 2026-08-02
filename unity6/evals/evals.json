@@ -49,6 +49,13 @@
       "prompt": "Install a new package (e.g. com.unity.inputsystem) to the project and verify its entry in Packages/manifest.json.",
       "expected_output": "Package added via unity CLI or manifest configuration; Packages/manifest.json reflects the new package dependency",
       "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "run-profiling-analysis",
+      "prompt": "Execute a profiling run on the project using the profile_performance.py or run_profiling_session.sh scripts, analyze CPU frame times and GC allocations, and check against Mobile performance budgets.",
+      "expected_output": "Profiling session logs generated; metrics parsed for frame time, GC alloc, and draw calls; platform budget comparison and warnings generated",
+      "files": []
     }
   ]
 }

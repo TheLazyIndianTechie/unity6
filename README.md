@@ -5,7 +5,7 @@
 [![CodeQL Analysis](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Automate Unity 6 project setup, package management, test runner execution, build automation, log diagnostics, addressables content builds, and CI/CD workflows using the modern `unity` CLI.
+Automate Unity 6 project setup, package management, test runner execution, build automation, profiling & optimization analysis, log diagnostics, addressables content builds, and CI/CD workflows using the modern `unity` CLI.
 
 ## Quick Install
 
@@ -20,6 +20,7 @@ npx skills add TheLazyIndianTechie/unity6
 ✅ **Pipeline & Package Setup** — Install Unity Pipeline package & manage `Packages/manifest.json`  
 ✅ **Automated Testing** — Run EditMode & PlayMode unit/integration test suites (`unity test`)  
 ✅ **Headless Build Automation** — Build binaries across targets (macOS, Windows, Android, iOS, WebGL) (`unity build`)  
+✅ **Profiling & Optimization** — Analyze CPU frame times, GC allocations, and draw calls against platform budgets (`scripts/profile_performance.py`)  
 ✅ **Addressables Automation** — Build live-ops content bundles headlessly (`scripts/build_addressables.sh`)  
 ✅ **Log Diagnostics & Parsing** — Extract errors, warnings, and Safe Mode triggers from `Editor.log` (`scripts/parse_editor_log.py`)  
 ✅ **Cache & Lock Cleanup** — Purge temporary caches and lockfiles (`scripts/clean_project.sh`)  
@@ -36,25 +37,27 @@ npx skills add TheLazyIndianTechie/unity6
 # Run EditMode unit tests
 ./unity6/scripts/run_tests.sh ~/Projects/MyGame EditMode TestResults/results.xml
 
+# Run Profiling Session & Analyze Performance
+./unity6/scripts/run_profiling_session.sh ~/Projects/MyGame TestResults/profiler.log Mobile
+
 # Build Standalone macOS binary
 ./unity6/scripts/build_project.sh ~/Projects/MyGame StandaloneOSX Builds/OSX/MyGame.app
 
 # Parse Editor Log for compilation errors
 python3 ./unity6/scripts/parse_editor_log.py ~/Projects/MyGame/Logs/Editor.log --json
-
-# Purge build cache and lockfiles
-./unity6/scripts/clean_project.sh ~/Projects/MyGame
 ```
 
 ## Documentation
 
-See [SKILL.md](unity6/SKILL.md) for detailed instructions, build targets, test filtering, log diagnostics, and CI/CD best practices.
+See [SKILL.md](unity6/SKILL.md) for detailed instructions, build targets, test filtering, profiling budgets, log diagnostics, and CI/CD best practices.
 
 ## Helper Scripts & Templates
 
 - `unity6/scripts/bootstrap_project.sh` — Project initialization & verification
 - `unity6/scripts/build_project.sh` — Headless build execution runner
 - `unity6/scripts/run_tests.sh` — EditMode & PlayMode test execution runner
+- `unity6/scripts/profile_performance.py` — Profiling data analyzer & platform budget checker
+- `unity6/scripts/run_profiling_session.sh` — Automated profiling session runner
 - `unity6/scripts/parse_editor_log.py` — Diagnostic log parsing tool
 - `unity6/scripts/clean_project.sh` — Cache & lockfile cleanup utility
 - `unity6/scripts/build_addressables.sh` — Addressables asset bundle builder
