@@ -15,9 +15,14 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 
 ---
 
-## Slash Command & Quick Shortcuts
+## Slash Commands & Sub-Skill Shortcuts
 
-- **`/unity6`**: Triggers the interactive **Phase 0: Environment Pre-Flight Onboarding** check (`scripts/guided_setup.sh`), evaluates account auth, licenses, and installed editors, and provides interactive setup prompts.
+This skill repository includes modular **Sub-Skills** for target platform performance tuning:
+
+- **`/unity6`**: Main onboarding check (`scripts/guided_setup.sh`) & general project pipeline.
+- **`/unity6:android-optimize`** (or `/unity6-android-optimize`): Specialized Android optimization (ASTC 6x6, ARM64, Vulkan API, thermal throttling control).
+- **`/unity6:ios-optimize`** (or `/unity6-ios-optimize`): Specialized iOS optimization (Metal API, Xcode export, IL2CPP, Jetsam RAM budgets).
+- **`/unity6:webgl-optimize`** (or `/unity6-webgl-optimize`): Specialized WebGL optimization (WebAssembly WASM heap size, WebGPU fallback, Brotli compression).
 
 ---
 
@@ -34,7 +39,7 @@ The Unity 6 agent pipeline consists of 12 modular phases:
 7. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal
 8. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
 9. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
-10. **Profiling & Optimization Analysis** — Run deep profiler sessions, native memory snapshots, and analyze CPU/GC/draw calls (`scripts/profile_performance.py`)
+10. **Profiling & Platform Sub-Skills** — Execute platform optimization sub-skills (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`)
 11. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`scripts/parse_editor_log.py`, `scripts/clean_project.sh`)
 12. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
 
@@ -51,20 +56,19 @@ The Unity 6 agent pipeline consists of 12 modular phases:
 
 ---
 
-## Helper Scripts & C# Resources
+## Helper Scripts & Sub-Skill Resources
 
-Pre-configured C# scripts and bash/python helpers are available:
-
-- **`scripts/guided_setup.sh`**: Pre-flight environment checker & guided interactive onboarding (`/unity6`).
-- **`resources/Editor/PipelineProfilerCommands.cs`**: Native C# `[CliCommand]` for memory snapshots and RAM diagnostics.
-- **`resources/Editor/PipelineSettingsCommands.cs`**: Native C# `[CliCommand]` for ColorSpace and graphics setup.
-- **`scripts/bootstrap_project.sh`**: Auto-detects editor, creates project, installs Pipeline package, and verifies `manifest.json`.
-- **`scripts/build_project.sh`**: Headless build runner with platform targets and output paths.
-- **`scripts/run_tests.sh`**: Executes EditMode/PlayMode unit/integration tests and checks results.
-- **`scripts/profile_performance.py`**: Parses profiler logs for CPU frame time, GC allocations, and draw calls against platform budgets.
-- **`scripts/parse_editor_log.py`**: Parses `Editor.log` for compilation errors, warnings, and Safe Mode triggers.
-- **`scripts/clean_project.sh`**: Purges temporary caches (`Temp/`, `Logs/`, lockfiles, and optionally `Library/`).
-- **`templates/unity-ci.yml`**: Reusable GitHub Actions workflow for PR testing and release builds.
+- **`unity6/scripts/guided_setup.sh`**: Pre-flight environment checker & guided interactive onboarding (`/unity6`).
+- **`unity6-android-optimize/scripts/optimize_android.py`**: Android ARM64 and ASTC texture optimization script (`/unity6:android-optimize`).
+- **`unity6/resources/Editor/PipelineProfilerCommands.cs`**: Native C# `[CliCommand]` for memory snapshots and RAM diagnostics.
+- **`unity6/resources/Editor/PipelineSettingsCommands.cs`**: Native C# `[CliCommand]` for ColorSpace and graphics setup.
+- **`unity6/scripts/bootstrap_project.sh`**: Auto-detects editor, creates project, installs Pipeline package, and verifies `manifest.json`.
+- **`unity6/scripts/build_project.sh`**: Headless build runner with platform targets and output paths.
+- **`unity6/scripts/run_tests.sh`**: Executes EditMode/PlayMode unit/integration tests and checks results.
+- **`unity6/scripts/profile_performance.py`**: Parses profiler logs for CPU frame time, GC allocations, and draw calls against platform budgets.
+- **`unity6/scripts/parse_editor_log.py`**: Parses `Editor.log` for compilation errors, warnings, and Safe Mode triggers.
+- **`unity6/scripts/clean_project.sh`**: Purges temporary caches (`Temp/`, `Logs/`, lockfiles, and optionally `Library/`).
+- **`unity6/templates/unity-ci.yml`**: Reusable GitHub Actions workflow for PR testing and release builds.
 
 ---
 
@@ -72,81 +76,17 @@ Pre-configured C# scripts and bash/python helpers are available:
 
 ### Step 0: Environment Pre-Flight Checklist & Guided Setup (`/unity6`)
 
-Run pre-flight environment diagnostics before initializing projects:
-
 ```bash
 ./unity6/scripts/guided_setup.sh
 ```
 
-Checks CLI installation, authentication (`unity auth status`), license (`unity license status`), editor installation (`unity editors`), and environment health (`unity doctor`).
-
 ---
 
-### Step 1: Check Installed Editors
+### Step 1: Execute Platform Sub-Skill Optimization
 
 ```bash
-unity editors --installed --json
-```
-
----
-
-### Step 2: Create a Project from a Template
-
-```bash
-unity projects new <project-name> \
-  --editor-version <version> \
-  --template <template-id> \
-  --path <parent-directory> \
-  --non-interactive
-```
-
----
-
-### Step 3: Package & Pipeline Setup
-
-```bash
-unity pipeline install --project-path <path> --non-interactive
-```
-
----
-
-### Step 4: Configure Agent MCP Server & Command Execution
-
-```bash
-# Configure Antigravity MCP Server
-unity mcp configure antigravity
-
-# Check live Editor status
-unity status
-
-# Execute native pipeline command
-unity command profile-analyze --platform Mobile
-```
-
----
-
-### Step 5: Automated Testing (`unity test`)
-
-```bash
-unity test \
-  --project-path <project-path> \
-  --test-platform EditMode \
-  --test-results <path-to-results.xml> \
-  --non-interactive \
-  --quiet
-```
-
----
-
-### Step 6: Headless Build Automation (`unity build`)
-
-```bash
-unity build \
-  --project-path <project-path> \
-  --build-target StandaloneOSX \
-  --output-path <output-file-or-dir> \
-  --non-interactive \
-  --quiet
+# Android Optimization
+python3 unity6-android-optimize/scripts/optimize_android.py <project-path>
 ```
 
 ---
@@ -157,9 +97,9 @@ unity build \
 - **Diagnosis**: Command `unity` is not found in PATH.
 - **Fix**: Run `npm install -g @unity/cli` or download binary from https://docs.unity.com/cli.
 
-### 2. Not Authenticated / License Missing
-- **Diagnosis**: `unity auth status` or `unity license status` returns false.
-- **Fix**: Run `unity auth login` to authenticate, then `unity license activate`.
+### 2. Missing Platform Support Module
+- **Diagnosis**: Build target (Android/iOS/WebGL) is not installed.
+- **Fix**: Run `unity install-modules -m <module-name>` (e.g., `unity install-modules -m android`).
 
 ---
 
@@ -167,4 +107,4 @@ unity build \
 
 - Official Unity CLI Docs: https://docs.unity.com/cli
 - Unity Pipeline Package (`com.unity.pipeline`) Manual: https://docs.unity.com/6000/Manual/
-- Skill Resources: `resources/Editor/PipelineProfilerCommands.cs`, `resources/Editor/PipelineSettingsCommands.cs`
+- Sub-Skills: `unity6-android-optimize`, `unity6-ios-optimize`, `unity6-webgl-optimize`
