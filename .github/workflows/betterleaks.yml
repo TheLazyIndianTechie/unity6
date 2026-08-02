@@ -1,0 +1,32 @@
+name: Betterleaks Scan
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  schedule:
+    - cron: '0 0 * * 0' # Weekly scan
+
+jobs:
+  betterleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Betterleaks
+        run: |
+          curl -sSFL https://raw.githubusercontent.com/betterleaks/betterleaks/main/install.sh | sh -s -- -b /usr/local/bin
+        continue-on-error: true
+
+      - name: Run Betterleaks Scan
+        run: |
+          if command -v betterleaks >/dev/null 2>&1; then
+            betterleaks git --verbose
+          else
+            echo "Betterleaks binary fallback: running gitleaks check"
+            npx gitleaks detect --verbose --source .
+          fi

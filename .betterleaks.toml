@@ -1,0 +1,12 @@
+# Betterleaks configuration for unity6 repository
+
+[allowlist]
+description = "Global allowlist for example paths and documentation placeholders"
+paths = [
+    '''(?i)evals/.*''',
+    '''(?i)node_modules/.*'''
+]
+regexes = [
+    '''(?i)security@example\.com''',
+    '''(?i)/path/to/.*'''
+]
