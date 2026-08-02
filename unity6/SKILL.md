@@ -1,13 +1,13 @@
 ---
 name: unity6
-description: Automate Unity 6 project initialization, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation, Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
+description: Automate Unity 6 project initialization, environment pre-flight setup, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation, Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, setup, doctor, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
 ---
 
 # Unity 6 Automation & CLI Guide (Modern `unity` CLI & `com.unity.pipeline`)
 
 ## What This Skill Does
 
-Automates end-to-end Unity 6 project initialization, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), Model Context Protocol (`unity mcp`) integration for AI agents, live REPL C# code evaluation (`unity command`), status diagnostics (`unity status`), profiling analysis, and CI/CD workflow integration using the modern `unity` CLI (v1.0.0-beta.3 or later).
+Automates end-to-end Unity 6 project initialization, environment pre-flight onboarding, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), Model Context Protocol (`unity mcp`) integration for AI agents, live REPL C# code evaluation (`unity command`), status diagnostics (`unity status`), profiling analysis, and CI/CD workflow integration using the modern `unity` CLI (v1.0.0-beta.3 or later).
 
 **Beta Notice**
 
@@ -17,19 +17,20 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 
 ## Workflow Overview
 
-The Unity 6 agent pipeline consists of 11 modular phases:
+The Unity 6 agent pipeline consists of 12 modular phases:
 
-1. **Enumerate Installed Editors** — Detect available Unity editors and architectures (`unity editors --installed --json`)
-2. **Create Project & Templates** — Provision new projects from standard or custom templates (`unity projects new`)
-3. **Manage Packages & Pipeline** — Install Unity Pipeline package (`com.unity.pipeline`) and manage `Packages/manifest.json` (`unity pipeline install`)
-4. **Model Context Protocol (`unity mcp`)** — Configure MCP server and client integration for AI agents (`unity mcp configure antigravity`)
-5. **Live Code & Command Execution (`unity command`)** — Trigger commands on connected Editor or Player runtime instances (`unity command <command>`, `unity command --runtime <name>`)
-6. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal
-7. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
-8. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
-9. **Profiling & Optimization Analysis** — Run deep profiler sessions, native memory snapshots, and analyze CPU/GC/draw calls (`scripts/profile_performance.py`)
-10. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`scripts/parse_editor_log.py`, `scripts/clean_project.sh`)
-11. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
+1. **Pre-Flight Environment & Onboarding** — Run diagnostic pre-flight checks for CLI, auth, license, and editors (`scripts/guided_setup.sh`, `unity doctor`)
+2. **Enumerate Installed Editors** — Detect available Unity editors and architectures (`unity editors --installed --json`)
+3. **Create Project & Templates** — Provision new projects from standard or custom templates (`unity projects new`)
+4. **Manage Packages & Pipeline** — Install Unity Pipeline package (`com.unity.pipeline`) and manage `Packages/manifest.json` (`unity pipeline install`)
+5. **Model Context Protocol (`unity mcp`)** — Configure MCP server and client integration for AI agents (`unity mcp configure antigravity`)
+6. **Live Code & Command Execution (`unity command`)** — Trigger commands on connected Editor or Player runtime instances (`unity command <command>`, `unity command --runtime <name>`)
+7. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal
+8. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
+9. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
+10. **Profiling & Optimization Analysis** — Run deep profiler sessions, native memory snapshots, and analyze CPU/GC/draw calls (`scripts/profile_performance.py`)
+11. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`scripts/parse_editor_log.py`, `scripts/clean_project.sh`)
+12. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
 
 ---
 
@@ -44,84 +45,16 @@ The Unity 6 agent pipeline consists of 11 modular phases:
 
 ---
 
-## Model Context Protocol Integration (`unity mcp`)
+## Skill Triggers & Action Keywords
 
-The modern `unity` CLI includes native MCP server capabilities for direct AI agent integration:
+This skill is automatically activated when the user asks for any of the following Unity workflows:
 
-### 1. Configure Antigravity MCP Server
-```bash
-unity mcp configure antigravity
-```
-Writes the MCP server configuration entry directly to `/Users/<user>/.gemini/config/mcp_config.json`.
-
-### 2. Start MCP Stdio Server for Project
-```bash
-unity mcp --project-path /path/to/MyProject
-```
-
-### 3. List Supported MCP Clients
-```bash
-unity mcp configure --list
-```
-
----
-
-## Native Pipeline Commands & Command Execution (`unity command`)
-
-### 1. Execute Commands on Connected Editor or Player Runtimes
-```bash
-# List all registered commands on connected Editor
-unity command
-
-# Execute a registered command on connected Editor
-unity command profile-analyze --platform Mobile
-
-# Execute command on a connected Player runtime process
-unity command --runtime MyGamePlayer profile-analyze
-```
-
-### 2. Register Custom C# Commands (`[CliCommand]`)
-In your Unity project (`Assets/Editor/` or `resources/Editor/`):
-
-```csharp
-using UnityEngine;
-using UnityEditor;
-using Unity.Pipeline.Commands;
-
-public static class CustomPipelineCommands
-{
-    [CliCommand("profile-analyze", "Analyze active frame rate, memory usage, and draw calls natively.")]
-    public static string AnalyzePerformance(
-        [CliArg("platform", "Target platform", Required = false)] string platform = "Mobile")
-    {
-        Debug.Log($"Analyzing performance for {platform}...");
-        return "Analysis complete.";
-    }
-}
-```
-
----
-
-## Live Status Monitoring (`unity status`)
-
-Inspect the live state of all connected Unity Editor instances:
-
-```bash
-unity status --json
-```
-
-Output example:
-```json
-[
-  {
-    "port": 50123,
-    "project": "MyGame",
-    "version": "6000.7.0a3",
-    "pid": 45123,
-    "state": "Connected"
-  }
-]
-```
+- **Environment & Onboarding**: `"Check my Unity environment"`, `"Run Unity doctor"`, `"Setup Unity for first time"`
+- **Project Creation**: `"Create a new Unity 6 project"`, `"Initialize URP project"`
+- **Testing**: `"Run Unity EditMode tests"`, `"Run PlayMode tests"`
+- **Building**: `"Build Standalone OSX binary"`, `"Build Android APK"`
+- **Profiling & Optimization**: `"Profile Unity performance"`, `"Check memory allocations"`
+- **MCP & Live Execution**: `"Configure Unity MCP"`, `"Run Unity live command"`
 
 ---
 
@@ -129,6 +62,7 @@ Output example:
 
 Pre-configured C# scripts and bash/python helpers are available:
 
+- **`scripts/guided_setup.sh`**: Pre-flight environment checker & guided interactive onboarding.
 - **`resources/Editor/PipelineProfilerCommands.cs`**: Native C# `[CliCommand]` for memory snapshots and RAM diagnostics.
 - **`resources/Editor/PipelineSettingsCommands.cs`**: Native C# `[CliCommand]` for ColorSpace and graphics setup.
 - **`scripts/bootstrap_project.sh`**: Auto-detects editor, creates project, installs Pipeline package, and verifies `manifest.json`.
@@ -142,6 +76,18 @@ Pre-configured C# scripts and bash/python helpers are available:
 ---
 
 ## Step-by-Step Instructions
+
+### Step 0: Environment Pre-Flight Checklist & Guided Setup
+
+Run pre-flight environment diagnostics before initializing projects:
+
+```bash
+./unity6/scripts/guided_setup.sh
+```
+
+Checks CLI installation, authentication (`unity auth status`), license (`unity license status`), editor installation (`unity editors`), and environment health (`unity doctor`).
+
+---
 
 ### Step 1: Check Installed Editors
 
@@ -214,13 +160,13 @@ unity build \
 
 ## Error Scenarios
 
-### 1. Command Not Found in `unity command`
-- **Cause**: Custom `[CliCommand]` method is not static, or `com.unity.pipeline` is not installed.
-- **Fix**: Ensure method is `public static`, uses `[CliCommand]` attribute from `Unity.Pipeline.Commands`, and run `unity pipeline install`.
+### 1. Missing Unity CLI Binary
+- **Diagnosis**: Command `unity` is not found in PATH.
+- **Fix**: Run `npm install -g @unity/cli` or download binary from https://docs.unity.com/cli.
 
-### 2. Editor in Safe Mode (Compilation Errors)
-- **Cause**: Project contains C# compilation errors.
-- **Fix**: Run `python3 unity6/scripts/parse_editor_log.py <project-path>/Logs/Editor.log` to pinpoint compilation errors.
+### 2. Not Authenticated / License Missing
+- **Diagnosis**: `unity auth status` or `unity license status` returns false.
+- **Fix**: Run `unity auth login` to authenticate, then `unity license activate`.
 
 ---
 

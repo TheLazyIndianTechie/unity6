@@ -56,6 +56,13 @@
       "prompt": "Execute a profiling run on the project using the profile_performance.py or run_profiling_session.sh scripts, analyze CPU frame times and GC allocations, and check against Mobile performance budgets.",
       "expected_output": "Profiling session logs generated; metrics parsed for frame time, GC alloc, and draw calls; platform budget comparison and warnings generated",
       "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "check-environment-onboarding",
+      "prompt": "Run the pre-flight environment checker script guided_setup.sh to verify Unity CLI installation, authentication, license activation, installed editors, and doctor diagnostics before starting project setup.",
+      "expected_output": "Environment pre-flight checklist executes 6 diagnostic steps; outputs pass/warn status for CLI, auth, license, editors, and doctor; provides interactive guidance for missing prerequisites",
+      "files": []
     }
   ]
 }
