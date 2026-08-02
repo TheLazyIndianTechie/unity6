@@ -21,6 +21,34 @@
       "prompt": "After creating the Unity project, install the Pipeline package to it using the unity CLI. Verify that the package was installed by listing the pipeline status for that project.",
       "expected_output": "Pipeline package installed successfully; 'unity pipeline list' output shows the project with Pipeline package status; no errors in output",
       "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "run-editmode-tests",
+      "prompt": "Run the EditMode unit tests for the Unity project at /Volumes/ExtDev/GameDev/Unity/UnitySkillsTest using the unity CLI or test runner script. Output test results to TestResults/editmode-results.xml and report pass/fail summary.",
+      "expected_output": "Test runner executes EditMode tests in non-interactive mode; test result XML saved at specified path; report summarizes total tests, passed, and failed count",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "run-playmode-tests",
+      "prompt": "Execute PlayMode integration tests for the project using the unity CLI or test runner script and verify test result output.",
+      "expected_output": "PlayMode tests execute headlessly; test results XML saved to target directory with non-zero exit code on failure",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "build-standalone-game",
+      "prompt": "Build a standalone binary for the project at /Volumes/ExtDev/GameDev/Unity/UnitySkillsTest for StandaloneOSX using the unity CLI or build runner script. Ensure the output is placed in Builds/OSX/.",
+      "expected_output": "Headless build command completes with exit code 0; executable or .app bundle created in specified output folder",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "manage-packages",
+      "prompt": "Install a new package (e.g. com.unity.inputsystem) to the project and verify its entry in Packages/manifest.json.",
+      "expected_output": "Package added via unity CLI or manifest configuration; Packages/manifest.json reflects the new package dependency",
+      "files": []
     }
   ]
 }

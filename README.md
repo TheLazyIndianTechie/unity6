@@ -5,7 +5,7 @@
 [![CodeQL Analysis](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Automate Unity 6 project setup workflows using the modern `unity` CLI. This skill enables agents to initialize new Unity projects end-to-end: check available editors, create projects from templates, install the Pipeline package, and verify the build environment.
+Automate Unity 6 project setup, package management, test runner execution, and build automation workflows using the modern `unity` CLI. This skill enables agents to initialize projects, run EditMode/PlayMode tests, build standalone binaries, and manage editor processes end-to-end.
 
 ## Quick Install
 
@@ -15,10 +15,13 @@ npx skills add TheLazyIndianTechie/unity6
 
 ## Features
 
-✅ **Editor Management** — List and detect installed Unity 6 editors  
-✅ **Project Creation** — Create projects with template selection (URP, 2D, etc.)  
-✅ **Pipeline Setup** — Install and verify the Unity Pipeline package  
-✅ **Verification** — Multi-stage verification (manifest check → editor launch → pipeline status)  
+✅ **Editor Management** — List and detect installed Unity 6 editors (`unity editors --installed --json`)  
+✅ **Project Creation** — Provision projects with template selection (URP, 2D, HDRP)  
+✅ **Pipeline & Package Setup** — Install Unity Pipeline package & manage `Packages/manifest.json`  
+✅ **Automated Testing** — Run EditMode & PlayMode unit/integration test suites (`unity test`)  
+✅ **Headless Build Automation** — Build binaries across targets (macOS, Windows, Android, iOS, WebGL) (`unity build`)  
+✅ **Helper Scripts** — Pre-configured bash scripts in `scripts/` for quick execution  
+✅ **Verification & Process Control** — Monitor editor PIDs, pipeline status, and lockfile cleanup  
 ✅ **CI/CD Ready** — Non-interactive flags, JSON output, robust error handling  
 
 ## Requirements
@@ -29,44 +32,59 @@ npx skills add TheLazyIndianTechie/unity6
 
 ## Quick Start
 
+### 1. Using Helper Scripts
 ```bash
-# 1. Check installed editors
+# Bootstrap new URP project
+./unity6/scripts/bootstrap_project.sh MyGame ~/Projects 6000.7.0a3 com.unity.template.urp-blank
+
+# Run EditMode unit tests
+./unity6/scripts/run_tests.sh ~/Projects/MyGame EditMode TestResults/results.xml
+
+# Build Standalone macOS binary
+./unity6/scripts/build_project.sh ~/Projects/MyGame StandaloneOSX Builds/OSX/MyGame.app
+```
+
+### 2. Direct CLI Commands
+```bash
+# Detect installed editors
 unity editors --installed --json
 
-# 2. Create a project with URP template
+# Create project with URP template
 unity projects new MyGame \
   --editor-version 6000.7.0a3 \
   --template com.unity.template.urp-blank \
   --path ~/Projects \
   --non-interactive
 
-# 3. Install Pipeline package
+# Install Pipeline package
 unity pipeline install --project-path ~/Projects/MyGame --non-interactive
 
-# 4. Verify setup
-unity pipeline list
+# Execute EditMode tests
+unity test --project-path ~/Projects/MyGame --test-platform EditMode --test-results TestResults/results.xml --non-interactive
+
+# Perform headless build
+unity build --project-path ~/Projects/MyGame --build-target StandaloneOSX --output-path Builds/OSX/MyGame.app --non-interactive
 ```
 
 ## Documentation
 
-See [SKILL.md](unity6/SKILL.md) for detailed instructions, error handling, and CI/CD best practices.
+See [SKILL.md](unity6/SKILL.md) for detailed instructions, build targets, test filtering, error handling, and CI/CD best practices.
+
+## Helper Scripts
+
+- `unity6/scripts/bootstrap_project.sh` — Project initialization & verification
+- `unity6/scripts/build_project.sh` — Headless build execution runner
+- `unity6/scripts/run_tests.sh` — EditMode & PlayMode test execution runner
 
 ## Evaluations
 
-Test cases and assertions in `unity6/evals/` — run manually with `unity` CLI or integrate into your agent workflows.
-
-## Known Limitations
-
-- **No graceful editor close** — No CLI command to quit running editors (use system process management or `--timeout`)
-- **No async-wait utilities** — Must poll status commands manually
-- **Beta API** — Output formats may change as `unity` CLI stabilizes
-
-## Future Extensions
-
-- Build automation (`unity build` command)
-- Test automation (`unity test` command)
-- Advanced editor commands (asset/scene manipulation)
-- Project lifecycle management (close/quit editors)
+Test cases and assertions in `unity6/evals/evals.json` cover:
+- Editor detection & version parsing
+- Project creation & template configuration
+- Pipeline package installation & manifest check
+- EditMode & PlayMode test execution
+- Standalone game builds
+- Package dependency management
 
 ## Quality & Security
 

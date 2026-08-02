@@ -7,13 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- Initial public release with complete project setup workflow
+## [1.1.0] - 2026-08-02
 
-### Known Issues
-- No graceful editor close command in modern `unity` CLI (use system process management)
-- No async-wait utilities; status commands must be polled manually
-- Beta API shapes may change as `unity` CLI stabilizes
+### Added
+- 🚀 **Build Automation (`unity build`)** — Complete instructions & flags for building binaries across targets (macOS, Windows, Android, iOS, WebGL, Server)
+- 🧪 **Automated Testing Workflows (`unity test`)** — Support for EditMode & PlayMode test execution, filtering, and XML test results reporting
+- 📦 **Package & Dependency Management** — Instructions for managing dependencies in `Packages/manifest.json` and via CLI
+- 🛠️ **Executable Helper Scripts (`scripts/`)**:
+  - `scripts/bootstrap_project.sh`: Automated project creation & verification
+  - `scripts/build_project.sh`: Automated headless build runner
+  - `scripts/run_tests.sh`: Automated test runner with pass/fail evaluation
+- 📋 **Expanded Evaluation Cases** — Added evals for EditMode tests, PlayMode tests, standalone builds, and package management in `unity6/evals/evals.json`
+- ⚡ **Process Control & Troubleshooting** — PID monitoring, safe process termination (`kill -15`), and `Temp/UnityLockfile` cleanup guidelines
 
 ## [1.0.0] - 2024-08-02
 
@@ -38,11 +43,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unity CLI v1.0.0-beta.3
 - macOS arm64 (Apple Silicon)
 - Unity 6.7.0a3
-
-### Documentation
-- Complete SKILL.md with 4-step workflow
-- Error recovery and CI/CD best practices
-- Platform-specific command variants
 
 ---
 
