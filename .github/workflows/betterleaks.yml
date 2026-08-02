@@ -2,9 +2,10 @@ name: Betterleaks Scan
 
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, feature/*]
   pull_request:
     branches: [master, main]
+  workflow_dispatch:
   schedule:
     - cron: '0 0 * * 0' # Weekly scan
 
