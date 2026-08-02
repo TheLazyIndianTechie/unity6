@@ -15,6 +15,21 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 
 ---
 
+## 🛑 CRITICAL AI GUARDRAILS (READ FIRST)
+
+If you are an AI agent, LLM, or automated script, you **MUST STRICTLY OBEY** the following process management rules:
+
+1. **NEVER use OS-level process commands** (e.g., `ps aux`, `kill`, `killall`, `pkill`, `top`) to find or terminate the Unity Editor.
+2. **NEVER try to launch the Editor in the background** using shell backgrounding (e.g., `&`, `nohup`).
+3. **NEVER use macOS `open -a` or Windows `Start-Process`** to launch Unity.
+4. **ALWAYS use `unity status`** to check if an Editor is running and connected.
+5. **ALWAYS use `unity command eval "UnityEditor.EditorApplication.isPlaying = false;"`** to stop a running game.
+6. **ALWAYS use `unity command eval "UnityEditor.EditorApplication.Exit(0);"`** if you absolutely must close the Editor gracefully.
+
+Failure to follow these guardrails will corrupt the `com.unity.pipeline` socket connection and break the user's project state.
+
+---
+
 ## Slash Commands & Sub-Skill Matrix (`unity command eval`)
 
 Execute specialized sub-workflows via colon-delimited sub-commands or dashed sub-skills:
