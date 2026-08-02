@@ -5,7 +5,7 @@
 [![CodeQL Analysis](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Automate Unity 6 project setup, environment pre-flight onboarding (`/unity6`), 100% native `unity command eval` platform optimizations (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`), package management, native `com.unity.pipeline` C# commands (`[CliCommand]`), Model Context Protocol (`unity mcp`), test runner execution, build automation, profiling, and CI/CD workflows using the modern `unity` CLI.
+Automate Unity 6 project setup, environment pre-flight onboarding (`/unity6`), 100% native `unity command eval` platform optimizations (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`), package management, native `com.unity.pipeline` C# commands (`[CliCommand]`), Model Context Protocol (`unity mcp`), test runner execution, build automation, profiling, and CI/CD workflows using 100% native `unity` CLI commands.
 
 ## Quick Install
 
@@ -13,40 +13,19 @@ Automate Unity 6 project setup, environment pre-flight onboarding (`/unity6`), 1
 npx skills add TheLazyIndianTechie/unity6
 ```
 
-## Modular Skill & Sub-Skill Suite (100% Native `unity command eval`)
+## Pure Native `unity` CLI Reference (Zero External Script Dependencies)
 
-| Command / Sub-Skill | Pure Native `unity command eval` / `unity` CLI Invocation |
+| Feature | Pure Native `unity` CLI / `unity command eval` Invocation |
 | :--- | :--- |
-| **`/unity6`** | Environment diagnostic check (`unity doctor`, `unity auth status`, `unity license status`) & full project lifecycle |
-| **`/unity6:android-optimize`** | `unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"` |
-| **`/unity6:ios-optimize`** | `unity command eval "PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);"` |
-| **`/unity6:webgl-optimize`** | `unity command eval "PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.WebGL, ManagedStrippingLevel.High);"` |
-
-## Quick Start
-
-### 1. Pure Native Platform Optimizations (`unity command eval`)
-```bash
-# Android ARM64 Target Architecture
-unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"
-
-# Android ASTC Texture Compression
-unity command eval "EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;"
-
-# Set Color Space to Linear
-unity command eval "PlayerSettings.colorSpace = ColorSpace.Linear;"
-```
-
-### 2. Native CLI Commands & MCP Configuration
-```bash
-# Configure Antigravity MCP Server
-unity mcp configure antigravity
-
-# Check live Editor connection status
-unity status --json
-
-# Invoke custom C# method registered with [CliCommand]
-unity command profile-analyze --platform Mobile
-```
+| **Onboarding Check (`/unity6`)** | `unity doctor`, `unity auth status`, `unity license status` |
+| **Android Optimizations (`/unity6:android-optimize`)** | `unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"` |
+| **iOS Optimizations (`/unity6:ios-optimize`)** | `unity command eval "PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);"` |
+| **WebGL Optimizations (`/unity6:webgl-optimize`)** | `unity command eval "PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.WebGL, ManagedStrippingLevel.High);"` |
+| **Live Stats & Profiling** | `unity command eval "return $\"Batches: {UnityEditor.UnityStats.batches}, DrawCalls: {UnityEditor.UnityStats.drawCalls}, RAM: {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576}MB\";"` |
+| **Memory Snapshot** | `unity command eval "UnityEditor.Profiling.Memory.Experimental.MemoryProfiler.TakeSnapshot(\"Builds/snap.snap\");"` |
+| **Script Compilation Errors** | `unity command eval "return string.Join(\"\n\", UnityEditor.EditorUtility.scriptCompilationErrors);"` |
+| **Addressables Build** | `unity command eval "UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent();"` |
+| **MCP Server Config** | `unity mcp configure antigravity` |
 
 ## Documentation
 

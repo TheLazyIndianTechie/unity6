@@ -7,7 +7,7 @@ description: Automate Unity 6 project initialization, environment pre-flight set
 
 ## What This Skill Does
 
-Automates end-to-end Unity 6 project initialization, environment pre-flight onboarding, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), Model Context Protocol (`unity mcp`) integration for AI agents, live REPL C# code evaluation (`unity command eval`), status diagnostics (`unity status`), profiling analysis, and CI/CD workflow integration using the modern `unity` CLI (v1.0.0-beta.3 or later).
+Automates end-to-end Unity 6 project initialization, environment pre-flight onboarding, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), Model Context Protocol (`unity mcp`) integration for AI agents, live REPL C# code evaluation (`unity command eval`), status diagnostics (`unity status`), profiling analysis, and CI/CD workflow integration using 100% native `unity` CLI commands (v1.0.0-beta.3 or later) without requiring external scripts.
 
 **Beta Notice**
 
@@ -21,6 +21,29 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 - **`/unity6:android-optimize`**: 100% native Android optimization via `unity command eval` (ARM64, ASTC 6x6, Vulkan API).
 - **`/unity6:ios-optimize`**: 100% native iOS optimization via `unity command eval` (Metal API, Xcode export, IL2CPP).
 - **`/unity6:webgl-optimize`**: 100% native WebGL optimization via `unity command eval` (WASM heap size, WebGPU fallback, Brotli compression).
+
+---
+
+## Pure Native Command Reference Table
+
+Every operation is executed natively via `unity` CLI subcommands or `unity command eval` expressions:
+
+| Feature Area | Native `unity` CLI / `unity command eval` Expression |
+| :--- | :--- |
+| **Environment Check** | `unity doctor`, `unity auth status`, `unity license status` |
+| **Installed Editors** | `unity editors --installed --json` |
+| **Project Creation** | `unity projects new <name> --editor-version <ver> --template <id> --non-interactive` |
+| **Pipeline Setup** | `unity pipeline install --project-path <path> --non-interactive` |
+| **MCP Integration** | `unity mcp configure antigravity` |
+| **Live Stats & Profiling** | `unity command eval "return $\"Batches: {UnityEditor.UnityStats.batches}, DrawCalls: {UnityEditor.UnityStats.drawCalls}, RAM: {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576}MB\";"` |
+| **Memory Snapshot** | `unity command eval "UnityEditor.Profiling.Memory.Experimental.MemoryProfiler.TakeSnapshot(\"Builds/snap.snap\");"` |
+| **Compilation Errors** | `unity command eval "return string.Join(\"\n\", UnityEditor.EditorUtility.scriptCompilationErrors);"` |
+| **Addressables Build** | `unity command eval "UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent();"` |
+| **Android ARM64 Architecture**| `unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"` |
+| **Android ASTC Compression** | `unity command eval "EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;"` |
+| **Color Space Setup** | `unity command eval "PlayerSettings.colorSpace = ColorSpace.Linear;"` |
+| **EditMode Tests** | `unity test --project-path <path> --test-platform EditMode --test-results <xml> --non-interactive` |
+| **Headless Build** | `unity build --project-path <path> --build-target StandaloneOSX --output-path <path> --non-interactive` |
 
 ---
 
@@ -38,7 +61,7 @@ The Unity 6 agent pipeline consists of 12 modular phases:
 8. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
 9. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
 10. **Native Platform Optimizations** — Execute pure native C# evaluation sub-skills (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`)
-11. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`unity command eval`, `clean_project.sh`)
+11. **Log Diagnostics & Refresh** — Query compilation errors live (`unity command eval`) and force database asset refresh
 12. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
 
 ---
