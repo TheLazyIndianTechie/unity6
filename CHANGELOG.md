@@ -7,17 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-08-02
+
+### Added
+- 🧙‍♂️ **5-Stage Interactive Setup Questionnaire (`/unity6`)** — Implemented guided post-pre-flight setup wizard covering:
+  - Stage 1: Project Naming & OS Path Resolution (`darwin`, `win32`, `linux`).
+  - Stage 2: Editor Version Decision Matrix (Installed vs. `unity releases --lts` vs. `unity releases --stream tech`).
+  - Stage 3: Render Pipeline & Template Selection (URP 3D, URP 2D, HDRP, 3D Core).
+  - Stage 4: Unity Cloud Linking (`unity cloud project`) vs. Local-Only Mode.
+  - Stage 5: Unity Pipeline Package Bootstrap (`unity pipeline install`).
+
 ## [2.1.0] - 2026-08-02
 
 ### Added
-- 🎮 **Comprehensive `unity command eval` Sub-Skill Suite** — Planned and documented specialized sub-skills for live Editor REPL evaluation:
-  - `/unity6:scene`: Scene loading, object query, and scene saving.
-  - `/unity6:asset`: AssetDatabase refresh, asset search, and AssetBundle building.
-  - `/unity6:playmode`: Editor PlayMode control (start, pause, step, stop).
-  - `/unity6:package`: Live PackageManager package installation and removal.
-  - `/unity6:shader`: Shader global keywords inspection and variant compilation error clearing.
-
-## [2.0.0] - 2026-08-02
-
-### Changed / Refactored
-- 💥 **Major Architecture Refactor (Zero External Script Dependencies)** — Fully refactored all features to execute 100% natively via `unity` CLI subcommands and live REPL C# expressions (`unity command eval`).
+- 🎮 **Comprehensive `unity command eval` Sub-Skill Suite** — Planned and documented specialized sub-skills for live Editor REPL evaluation (`/unity6:scene`, `/unity6:asset`, `/unity6:playmode`, `/unity6:package`, `/unity6:shader`).
