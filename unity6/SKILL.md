@@ -15,35 +15,99 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 
 ---
 
-## Slash Commands & Sub-Skill Shortcuts
+## Slash Commands & Sub-Skill Matrix (`unity command eval`)
 
-- **`/unity6`**: Main onboarding check (`unity doctor`, `unity auth status`, `unity license status`) & project pipeline.
-- **`/unity6:android-optimize`**: 100% native Android optimization via `unity command eval` (ARM64, ASTC 6x6, Vulkan API).
-- **`/unity6:ios-optimize`**: 100% native iOS optimization via `unity command eval` (Metal API, Xcode export, IL2CPP).
-- **`/unity6:webgl-optimize`**: 100% native WebGL optimization via `unity command eval` (WASM heap size, WebGPU fallback, Brotli compression).
+Execute specialized sub-workflows via colon-delimited sub-commands or dashed sub-skills:
+
+| Sub-Command / Skill | Target Workflow | Pure Native `unity command eval` Expression |
+| :--- | :--- | :--- |
+| **`/unity6`** | Environment Onboarding | `unity doctor && unity auth status && unity license status` |
+| **`/unity6:scene`** | Scene & Object Control | `unity command eval "return UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;"` |
+| **`/unity6:asset`** | AssetDatabase Operations | `unity command eval "UnityEditor.AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);"` |
+| **`/unity6:playmode`** | Live PlayMode Control | `unity command eval "UnityEditor.EditorApplication.isPlaying = true;"` |
+| **`/unity6:package`** | PackageManager Control | `unity command eval "UnityEditor.PackageManager.Client.Add(\"com.unity.inputsystem\");"` |
+| **`/unity6:shader`** | Shader Variant Stripping| `unity command eval "return UnityEditor.ShaderUtil.GetShaderGlobalKeywords();"` |
+| **`/unity6:android-optimize`**| Android Target Setup | `unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"` |
+| **`/unity6:ios-optimize`** | iOS Metal / IL2CPP Setup| `unity command eval "PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);"` |
+| **`/unity6:webgl-optimize`** | WebGL WASM / Brotli Setup| `unity command eval "PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.WebGL, ManagedStrippingLevel.High);"` |
 
 ---
 
-## Pure Native Command Reference Table
+## Complete `unity command eval` Category Guide
 
-Every operation is executed natively via `unity` CLI subcommands or `unity command eval` expressions:
+### 1. Scene & GameObject Manipulation (`/unity6:scene`)
+Query active scene name:
+```bash
+unity command eval "return UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;"
+```
+Save open scenes:
+```bash
+unity command eval "UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();"
+```
+Count GameObjects by Tag:
+```bash
+unity command eval "return GameObject.FindGameObjectsWithTag(\"Player\").Length;"
+```
 
-| Feature Area | Native `unity` CLI / `unity command eval` Expression |
-| :--- | :--- |
-| **Environment Check** | `unity doctor`, `unity auth status`, `unity license status` |
-| **Installed Editors** | `unity editors --installed --json` |
-| **Project Creation** | `unity projects new <name> --editor-version <ver> --template <id> --non-interactive` |
-| **Pipeline Setup** | `unity pipeline install --project-path <path> --non-interactive` |
-| **MCP Integration** | `unity mcp configure antigravity` |
-| **Live Stats & Profiling** | `unity command eval "return $\"Batches: {UnityEditor.UnityStats.batches}, DrawCalls: {UnityEditor.UnityStats.drawCalls}, RAM: {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576}MB\";"` |
-| **Memory Snapshot** | `unity command eval "UnityEditor.Profiling.Memory.Experimental.MemoryProfiler.TakeSnapshot(\"Builds/snap.snap\");"` |
-| **Compilation Errors** | `unity command eval "return string.Join(\"\n\", UnityEditor.EditorUtility.scriptCompilationErrors);"` |
-| **Addressables Build** | `unity command eval "UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent();"` |
-| **Android ARM64 Architecture**| `unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"` |
-| **Android ASTC Compression** | `unity command eval "EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;"` |
-| **Color Space Setup** | `unity command eval "PlayerSettings.colorSpace = ColorSpace.Linear;"` |
-| **EditMode Tests** | `unity test --project-path <path> --test-platform EditMode --test-results <xml> --non-interactive` |
-| **Headless Build** | `unity build --project-path <path> --build-target StandaloneOSX --output-path <path> --non-interactive` |
+---
+
+### 2. AssetDatabase & BuildPipeline (`/unity6:asset`)
+Force AssetDatabase Refresh:
+```bash
+unity command eval "UnityEditor.AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);"
+```
+Find all Material assets:
+```bash
+unity command eval "return UnityEditor.AssetDatabase.FindAssets(\"t:Material\").Length;"
+```
+Build Asset Bundles:
+```bash
+unity command eval "UnityEditor.BuildPipeline.BuildAssetBundles(\"Builds/Bundles\", BuildAssetBundleOptions.None, BuildTarget.StandaloneOSX);"
+```
+
+---
+
+### 3. Editor PlayMode Controls (`/unity6:playmode`)
+Start PlayMode:
+```bash
+unity command eval "UnityEditor.EditorApplication.isPlaying = true;"
+```
+Pause PlayMode:
+```bash
+unity command eval "UnityEditor.EditorApplication.isPaused = true;"
+```
+Step PlayMode frame:
+```bash
+unity command eval "UnityEditor.EditorApplication.Step();"
+```
+Stop PlayMode:
+```bash
+unity command eval "UnityEditor.EditorApplication.isPlaying = false;"
+```
+
+---
+
+### 4. Package Manager Automation (`/unity6:package`)
+Add Unity Package live:
+```bash
+unity command eval "UnityEditor.PackageManager.Client.Add(\"com.unity.inputsystem\");"
+```
+Remove Unity Package:
+```bash
+unity command eval "UnityEditor.PackageManager.Client.Remove(\"com.unity.2d.sprite\");"
+```
+
+---
+
+### 5. Live Memory & Profiling Stats
+Query DrawCalls, Batches, and RAM allocations:
+```bash
+unity command eval "return $\"Batches: {UnityEditor.UnityStats.batches}, DrawCalls: {UnityEditor.UnityStats.drawCalls}, RAM: {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576}MB\";"
+```
+Take Native Memory Snapshot:
+```bash
+unity command eval "UnityEditor.Profiling.Memory.Experimental.MemoryProfiler.TakeSnapshot(\"Builds/snap.snap\");"
+```
 
 ---
 
@@ -60,7 +124,7 @@ The Unity 6 agent pipeline consists of 12 modular phases:
 7. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal (`unity command <command-name>`)
 8. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
 9. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
-10. **Native Platform Optimizations** — Execute pure native C# evaluation sub-skills (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`)
+10. **Native Platform & Feature Sub-Skills** — Execute pure native C# evaluation sub-skills (`/unity6:scene`, `/unity6:asset`, `/unity6:playmode`, `/unity6:package`, `/unity6:android-optimize`)
 11. **Log Diagnostics & Refresh** — Query compilation errors live (`unity command eval`) and force database asset refresh
 12. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
 
