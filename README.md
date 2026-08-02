@@ -5,7 +5,7 @@
 [![CodeQL Analysis](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Automate Unity 6 project setup, package management, test runner execution, and build automation workflows using the modern `unity` CLI. This skill enables agents to initialize projects, run EditMode/PlayMode tests, build standalone binaries, and manage editor processes end-to-end.
+Automate Unity 6 project setup, package management, test runner execution, build automation, log diagnostics, addressables content builds, and CI/CD workflows using the modern `unity` CLI.
 
 ## Quick Install
 
@@ -20,15 +20,11 @@ npx skills add TheLazyIndianTechie/unity6
 ✅ **Pipeline & Package Setup** — Install Unity Pipeline package & manage `Packages/manifest.json`  
 ✅ **Automated Testing** — Run EditMode & PlayMode unit/integration test suites (`unity test`)  
 ✅ **Headless Build Automation** — Build binaries across targets (macOS, Windows, Android, iOS, WebGL) (`unity build`)  
-✅ **Helper Scripts** — Pre-configured bash scripts in `scripts/` for quick execution  
-✅ **Verification & Process Control** — Monitor editor PIDs, pipeline status, and lockfile cleanup  
-✅ **CI/CD Ready** — Non-interactive flags, JSON output, robust error handling  
-
-## Requirements
-
-- `unity` CLI v1.0.0-beta.3 or later
-- 10–30 GB disk space (if installing new editor)
-- Modern `unity` CLI only (no legacy Hub CLI support)
+✅ **Addressables Automation** — Build live-ops content bundles headlessly (`scripts/build_addressables.sh`)  
+✅ **Log Diagnostics & Parsing** — Extract errors, warnings, and Safe Mode triggers from `Editor.log` (`scripts/parse_editor_log.py`)  
+✅ **Cache & Lock Cleanup** — Purge temporary caches and lockfiles (`scripts/clean_project.sh`)  
+✅ **CI/CD Templates** — Reusable GitHub Actions workflow for PR testing & release packaging (`templates/unity-ci.yml`)  
+✅ **Helper Scripts** — Pre-configured bash/python scripts in `scripts/` for quick execution  
 
 ## Quick Start
 
@@ -42,62 +38,39 @@ npx skills add TheLazyIndianTechie/unity6
 
 # Build Standalone macOS binary
 ./unity6/scripts/build_project.sh ~/Projects/MyGame StandaloneOSX Builds/OSX/MyGame.app
-```
 
-### 2. Direct CLI Commands
-```bash
-# Detect installed editors
-unity editors --installed --json
+# Parse Editor Log for compilation errors
+python3 ./unity6/scripts/parse_editor_log.py ~/Projects/MyGame/Logs/Editor.log --json
 
-# Create project with URP template
-unity projects new MyGame \
-  --editor-version 6000.7.0a3 \
-  --template com.unity.template.urp-blank \
-  --path ~/Projects \
-  --non-interactive
-
-# Install Pipeline package
-unity pipeline install --project-path ~/Projects/MyGame --non-interactive
-
-# Execute EditMode tests
-unity test --project-path ~/Projects/MyGame --test-platform EditMode --test-results TestResults/results.xml --non-interactive
-
-# Perform headless build
-unity build --project-path ~/Projects/MyGame --build-target StandaloneOSX --output-path Builds/OSX/MyGame.app --non-interactive
+# Purge build cache and lockfiles
+./unity6/scripts/clean_project.sh ~/Projects/MyGame
 ```
 
 ## Documentation
 
-See [SKILL.md](unity6/SKILL.md) for detailed instructions, build targets, test filtering, error handling, and CI/CD best practices.
+See [SKILL.md](unity6/SKILL.md) for detailed instructions, build targets, test filtering, log diagnostics, and CI/CD best practices.
 
-## Helper Scripts
+## Helper Scripts & Templates
 
 - `unity6/scripts/bootstrap_project.sh` — Project initialization & verification
 - `unity6/scripts/build_project.sh` — Headless build execution runner
 - `unity6/scripts/run_tests.sh` — EditMode & PlayMode test execution runner
-
-## Evaluations
-
-Test cases and assertions in `unity6/evals/evals.json` cover:
-- Editor detection & version parsing
-- Project creation & template configuration
-- Pipeline package installation & manifest check
-- EditMode & PlayMode test execution
-- Standalone game builds
-- Package dependency management
+- `unity6/scripts/parse_editor_log.py` — Diagnostic log parsing tool
+- `unity6/scripts/clean_project.sh` — Cache & lockfile cleanup utility
+- `unity6/scripts/build_addressables.sh` — Addressables asset bundle builder
+- `unity6/scripts/configure_settings.py` — Project settings configurator
+- `unity6/templates/unity-ci.yml` — GitHub Actions CI/CD template
 
 ## Quality & Security
 
 - **Automated Validation** — GitHub Actions validates SKILL.md structure and JSON evals on every commit
-- **CodeQL Security** — Weekly static analysis across supported languages
-- **Dependabot** — Automated dependency updates for GitHub Actions
-- **Security Policy** — See [SECURITY.md](SECURITY.md) for vulnerability reporting
+- **CodeQL Security** — Static analysis across supported languages
+- **Security Policy** — See [SECURITY.md](SECURITY.md) for details
 
 ## Support
 
 - **GitHub:** [TheLazyIndianTechie/unity6](https://github.com/TheLazyIndianTechie/unity6)
 - **skills.sh:** [View on skills.sh](https://skills.sh/TheLazyIndianTechie/unity6)
-- **Issues:** [Report bugs or request features](https://github.com/TheLazyIndianTechie/unity6/issues)
 
 ## License
 
