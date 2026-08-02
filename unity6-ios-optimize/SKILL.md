@@ -1,34 +1,36 @@
 ---
 name: unity6-ios-optimize
-description: Specialized Unity 6 sub-skill for iOS platform performance optimization. Use when the user requests iOS-specific performance tuning, /unity6:ios-optimize, /unity6-ios-optimize, Metal graphics API, Xcode project export, or Apple Silicon memory constraints.
+description: Specialized Unity 6 sub-skill for iOS platform performance optimization using native unity CLI and unity command eval. Use when the user requests iOS performance tuning, /unity6:ios-optimize, Metal graphics API, Xcode project export, or Apple Silicon memory constraints.
 ---
 
-# Unity 6 iOS Optimization Guide (`/unity6:ios-optimize`)
+# Unity 6 iOS Pure Native Optimization Guide (`/unity6:ios-optimize`)
 
 ## What This Sub-Skill Does
 
-Provides specialized iOS performance tuning, Xcode project export configuration, Metal rendering setup, and memory optimization for Unity 6 Apple devices.
+Provides 100% native iOS performance tuning, Xcode project export configuration, Metal rendering setup, and memory optimization directly via `unity command eval` and `unity build`.
 
 ---
 
-## Sub-Skill Triggers
-- **`/unity6:ios-optimize`**
-- **`/unity6-ios-optimize`**
+## Pure Native `unity command eval` Commands
+
+### 1. Set Metal Graphics API & IL2CPP Backend
+```bash
+unity command eval "PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);"
+```
+
+### 2. Set Active Color Space to Linear
+```bash
+unity command eval "PlayerSettings.colorSpace = ColorSpace.Linear;"
+```
+
+### 3. Query Active Memory Usage
+```bash
+unity command eval "return $\"Mono Heap: {UnityEngine.Profiling.Profiler.GetMonoHeapSizeLong() / 1048576}MB\";"
+```
 
 ---
 
-## Key iOS Optimizations
-
-1. **Graphics API**: Force **Metal** rendering API.
-2. **Scripting Backend**: Enforce **IL2CPP** for high performance on iOS ARM64.
-3. **Texture Compression**: Use **ASTC 4x4 / 6x6** for iOS Retina displays.
-4. **Memory Management**: Enforce strict RAM budgets (< 1.5 GB) to prevent iOS `Jetsam` out-of-memory process kills.
-
----
-
-## Step-by-Step Instructions
-
-### Build iOS Xcode Project Headlessly
+## Native Build Command
 
 ```bash
 unity build \
@@ -37,10 +39,3 @@ unity build \
   --output-path Builds/iOS \
   --non-interactive
 ```
-
----
-
-## Error Scenarios
-
-### 1. Build Failed: iOS Module Not Installed
-- **Fix**: Run `unity install-modules -m ios` to install iOS Build Support.
