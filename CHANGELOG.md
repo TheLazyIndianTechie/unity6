@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-08-02
+
+### Added
+- 🛑 **Critical AI Guardrails** — Added strict process management guardrails forbidding AI models from using OS-level commands (`ps aux`, `kill`, `open -a`) to manage the Unity Editor, enforcing 100% reliance on `unity status` and `unity command eval`.
+
+
 ## [2.2.0] - 2026-08-02
 
 ### Added

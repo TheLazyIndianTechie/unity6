@@ -7,6 +7,9 @@
 
 Automate Unity 6 project setup, environment pre-flight onboarding (`/unity6`), 5-stage interactive project setup wizard, 100% native `unity command eval` platform optimizations (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`), package management, native `com.unity.pipeline` C# commands (`[CliCommand]`), Model Context Protocol (`unity mcp`), test runner execution, build automation, profiling, and CI/CD workflows using 100% native `unity` CLI commands.
 
+## 🛑 CRITICAL AI GUARDRAILS
+AI Agents & LLMs: **NEVER** use `ps aux`, `kill`, or OS-level commands to manage the Unity Editor. **ALWAYS** strictly use `unity status` and `unity command eval` (e.g., `UnityEditor.EditorApplication.Exit(0)`). Breaking this rule corrupts the project pipeline socket.
+
 ## Quick Install
 
 ```bash
