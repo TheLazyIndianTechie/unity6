@@ -1,13 +1,20 @@
 ---
 name: unity6-webgl-optimize
-description: Specialized Unity 6 sub-skill for WebGL platform performance optimization using native unity CLI and unity command eval. Use when the user requests WebGL performance tuning, /unity6:webgl-optimize, WebAssembly (WASM), WebGPU, WebGL memory heap, or Brotli compression.
+description: Specialized Unity 6 sub-skill for WebGL platform performance optimization using native unity CLI and unity command eval. Use when the user requests WebGL performance tuning, /unity6:webgl, /unity6:webgl-optimize, /unity6-webgl-optimize, WebAssembly (WASM), WebGPU, WebGL memory heap, or Brotli compression.
 ---
 
-# Unity 6 WebGL Pure Native Optimization Guide (`/unity6:webgl-optimize`)
+# Unity 6 WebGL Pure Native Optimization Guide (`/unity6:webgl-optimize` / `/unity6:webgl`)
 
 ## What This Sub-Skill Does
 
 Provides 100% native WebGL performance tuning, WebAssembly (WASM) heap size configuration, Code Stripping Level setup, and WebGPU graphics API configuration directly via `unity command eval` and `unity build`.
+
+---
+
+## Sub-Skill Triggers
+- **`/unity6:webgl`**
+- **`/unity6:webgl-optimize`**
+- **`/unity6-webgl-optimize`**
 
 ---
 
