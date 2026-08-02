@@ -1,0 +1,9 @@
+# CODEOWNERS file
+# Automatically request review from the following people when PRs are opened
+
+*       @TheLazyIndianTechie
+
+# Specific file owners
+unity6/SKILL.md          @TheLazyIndianTechie
+README.md                @TheLazyIndianTechie
+CHANGELOG.md             @TheLazyIndianTechie
