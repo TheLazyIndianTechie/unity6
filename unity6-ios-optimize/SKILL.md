@@ -1,13 +1,20 @@
 ---
 name: unity6-ios-optimize
-description: Specialized Unity 6 sub-skill for iOS platform performance optimization using native unity CLI and unity command eval. Use when the user requests iOS performance tuning, /unity6:ios-optimize, Metal graphics API, Xcode project export, or Apple Silicon memory constraints.
+description: Specialized Unity 6 sub-skill for iOS platform performance optimization using native unity CLI and unity command eval. Use when the user requests iOS performance tuning, /unity6:ios, /unity6:ios-optimize, /unity6-ios-optimize, Metal graphics API, Xcode project export, or Apple Silicon memory constraints.
 ---
 
-# Unity 6 iOS Pure Native Optimization Guide (`/unity6:ios-optimize`)
+# Unity 6 iOS Pure Native Optimization Guide (`/unity6:ios-optimize` / `/unity6:ios`)
 
 ## What This Sub-Skill Does
 
 Provides 100% native iOS performance tuning, Xcode project export configuration, Metal rendering setup, and memory optimization directly via `unity command eval` and `unity build`.
+
+---
+
+## Sub-Skill Triggers
+- **`/unity6:ios`**
+- **`/unity6:ios-optimize`**
+- **`/unity6-ios-optimize`**
 
 ---
 
