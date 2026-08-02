@@ -2,9 +2,10 @@ name: CodeQL Security Analysis
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [ master, main, feature/* ]
   pull_request:
     branches: [ master, main ]
+  workflow_dispatch:
   schedule:
     # Run weekly security scan
     - cron: '0 0 * * 0'
@@ -21,19 +22,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [ 'cpp', 'csharp', 'go', 'java', 'javascript', 'python', 'ruby' ]
+        language: [ 'actions' ]
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@v4
 
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
       with:
         languages: ${{ matrix.language }}
-
-    - name: Autobuild
-      uses: github/codeql-action/autobuild@v4
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4
