@@ -5,7 +5,7 @@
 [![CodeQL Analysis](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml/badge.svg)](https://github.com/TheLazyIndianTechie/unity6/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Automate Unity 6 project setup, package management, native `com.unity.pipeline` C# command registration (`[CliCommand]`), Model Context Protocol (`unity mcp`) server integration, live Editor status monitoring (`unity status`), test runner execution, build automation, profiling, and CI/CD workflows using the modern `unity` CLI.
+Automate Unity 6 project setup, environment pre-flight onboarding, package management, native `com.unity.pipeline` C# command registration (`[CliCommand]`), Model Context Protocol (`unity mcp`) server integration, live Editor status monitoring (`unity status`), test runner execution, build automation, profiling, and CI/CD workflows using the modern `unity` CLI.
 
 ## Quick Install
 
@@ -15,6 +15,7 @@ npx skills add TheLazyIndianTechie/unity6
 
 ## Features
 
+✅ **Pre-Flight Environment & Onboarding (`scripts/guided_setup.sh`)** — 6-stage pre-flight checker for CLI, account auth, license, editors, and doctor diagnostics  
 ✅ **Editor Management** — List and detect installed Unity 6 editors (`unity editors --installed --json`)  
 ✅ **Project Creation** — Provision projects with template selection (URP, 2D, HDRP)  
 ✅ **Pipeline & Package Setup** — Install Unity Pipeline package & manage `Packages/manifest.json`  
@@ -31,7 +32,13 @@ npx skills add TheLazyIndianTechie/unity6
 
 ## Quick Start
 
-### 1. MCP Configuration & Command Execution
+### 1. Pre-Flight Environment Diagnostics
+```bash
+# Run 6-stage pre-flight checker
+./unity6/scripts/guided_setup.sh
+```
+
+### 2. MCP Configuration & Command Execution
 ```bash
 # Configure Antigravity MCP Server
 unity mcp configure antigravity
@@ -43,7 +50,7 @@ unity status --json
 unity command profile-analyze --platform Mobile
 ```
 
-### 2. Helper Scripts
+### 3. Helper Scripts
 ```bash
 # Bootstrap new URP project
 ./unity6/scripts/bootstrap_project.sh MyGame ~/Projects 6000.7.0a3 com.unity.template.urp-blank
@@ -57,7 +64,7 @@ unity command profile-analyze --platform Mobile
 
 ## Documentation
 
-See [SKILL.md](unity6/SKILL.md) for detailed instructions, MCP setup, native `[CliCommand]` attributes, `unity command` options, build targets, and CI/CD best practices.
+See [SKILL.md](unity6/SKILL.md) for detailed instructions, pre-flight environment checks, MCP setup, native `[CliCommand]` attributes, `unity command` options, build targets, and CI/CD best practices.
 
 ## License
 
