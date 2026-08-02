@@ -15,7 +15,7 @@ npx skills add TheLazyIndianTechie/unity6
 
 ## Features
 
-✅ **Pre-Flight Environment & Onboarding (`scripts/guided_setup.sh`)** — 6-stage pre-flight checker for CLI, account auth, license, editors, and doctor diagnostics  
+✅ **Pre-Flight Environment Onboarding (`/unity6` / `scripts/guided_setup.sh`)** — 6-stage interactive onboarding check for CLI, account auth, license, editors, and doctor diagnostics  
 ✅ **Editor Management** — List and detect installed Unity 6 editors (`unity editors --installed --json`)  
 ✅ **Project Creation** — Provision projects with template selection (URP, 2D, HDRP)  
 ✅ **Pipeline & Package Setup** — Install Unity Pipeline package & manage `Packages/manifest.json`  
@@ -32,9 +32,9 @@ npx skills add TheLazyIndianTechie/unity6
 
 ## Quick Start
 
-### 1. Pre-Flight Environment Diagnostics
+### 1. Interactive Onboarding & Environment Check
 ```bash
-# Run 6-stage pre-flight checker
+# Run interactive onboarding check (or type /unity6)
 ./unity6/scripts/guided_setup.sh
 ```
 
@@ -64,7 +64,7 @@ unity command profile-analyze --platform Mobile
 
 ## Documentation
 
-See [SKILL.md](unity6/SKILL.md) for detailed instructions, pre-flight environment checks, MCP setup, native `[CliCommand]` attributes, `unity command` options, build targets, and CI/CD best practices.
+See [SKILL.md](unity6/SKILL.md) for detailed instructions, pre-flight environment checks, `/unity6` onboarding, MCP setup, native `[CliCommand]` attributes, `unity command` options, build targets, and CI/CD best practices.
 
 ## License
 
