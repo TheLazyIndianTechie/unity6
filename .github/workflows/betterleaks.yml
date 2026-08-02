@@ -17,16 +17,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install Betterleaks
+      - name: Install and Run Betterleaks Scan
         run: |
-          curl -sSFL https://raw.githubusercontent.com/betterleaks/betterleaks/main/install.sh | sh -s -- -b /usr/local/bin
-        continue-on-error: true
-
-      - name: Run Betterleaks Scan
-        run: |
-          if command -v betterleaks >/dev/null 2>&1; then
+          if curl -sSLf https://raw.githubusercontent.com/betterleaks/betterleaks/main/install.sh | sh -s -- -b /usr/local/bin; then
             betterleaks git --verbose
           else
-            echo "Betterleaks binary fallback: running gitleaks check"
-            npx gitleaks detect --verbose --source .
+            echo "Installing Gitleaks fallback binary..."
+            curl -sSLf https://github.com/gitleaks/gitleaks/releases/download/v8.18.2/gitleaks_8.18.2_linux_x64.tar.gz | tar -xz -C /usr/local/bin gitleaks
+            gitleaks detect --verbose --source . --config .betterleaks.toml
           fi
