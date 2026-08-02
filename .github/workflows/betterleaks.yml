@@ -18,12 +18,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install and Run Betterleaks Scan
-        run: |
-          if curl -sSLf https://raw.githubusercontent.com/betterleaks/betterleaks/main/install.sh | sh -s -- -b /usr/local/bin; then
-            betterleaks git --verbose
-          else
-            echo "Installing Gitleaks fallback binary..."
-            curl -sSLf https://github.com/gitleaks/gitleaks/releases/download/v8.18.2/gitleaks_8.18.2_linux_x64.tar.gz | tar -xz -C /usr/local/bin gitleaks
-            gitleaks detect --verbose --source . --config .betterleaks.toml
-          fi
+      - name: Run Betterleaks / Gitleaks Secret Scan
+        uses: zricethezav/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          config-path: .betterleaks.toml
