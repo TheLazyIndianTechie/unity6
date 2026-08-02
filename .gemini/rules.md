@@ -12,6 +12,7 @@
    - Before assuming command flags, subcommands, or capabilities of local CLI tools (e.g. `unity`, `gh`), always execute `<tool> --help` and `<tool> <subcommand> --help` to verify installed version capabilities.
    - Use direct binary inspection to discover native flags, MCP integrations, and environment configurations before writing custom scripts or documentation.
 
-4. **Prefer Native `unity command eval` over External Scripts**:
-   - When modifying Unity `PlayerSettings`, graphics APIs, build targets, or profiling settings, use native `unity command eval "<C# Expression>"` expressions directly via the `com.unity.pipeline` connection.
-   - Avoid creating external Python or shell wrapper scripts when native CLI commands or `unity command eval` expressions can achieve the same result natively inside Unity.
+4. **RESTRICT External Scripts (100% Native Unity CLI Architecture)**:
+   - **Never use external shell or Python scripts** for Unity project automation, as they are fragile and slow due to domain reloads.
+   - **For Simple Logic & Queries (1-2 lines)**: Use `unity command eval "<C# Expression>"` (e.g., `PlayerSettings.colorSpace = ColorSpace.Linear;`).
+   - **For Complex Workflows**: Create a native C# `.cs` file, place it in an `Editor` folder inside the user's project, and use the `[CliCommand]` and `[CliArg]` attributes. Execute it via `unity command <name>`.
