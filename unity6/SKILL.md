@@ -1,6 +1,6 @@
 ---
 name: unity6
-description: Automate Unity 6 project initialization, environment pre-flight setup, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation, Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, setup, doctor, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
+description: Automate Unity 6 project initialization, environment pre-flight setup, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation, Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, /unity6, setup, doctor, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
 ---
 
 # Unity 6 Automation & CLI Guide (Modern `unity` CLI & `com.unity.pipeline`)
@@ -15,11 +15,17 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 
 ---
 
+## Slash Command & Quick Shortcuts
+
+- **`/unity6`**: Triggers the interactive **Phase 0: Environment Pre-Flight Onboarding** check (`scripts/guided_setup.sh`), evaluates account auth, licenses, and installed editors, and provides interactive setup prompts.
+
+---
+
 ## Workflow Overview
 
 The Unity 6 agent pipeline consists of 12 modular phases:
 
-1. **Pre-Flight Environment & Onboarding** — Run diagnostic pre-flight checks for CLI, auth, license, and editors (`scripts/guided_setup.sh`, `unity doctor`)
+1. **Pre-Flight Environment & Onboarding (`/unity6`)** — Run diagnostic pre-flight checks for CLI, auth, license, and editors (`scripts/guided_setup.sh`, `unity doctor`)
 2. **Enumerate Installed Editors** — Detect available Unity editors and architectures (`unity editors --installed --json`)
 3. **Create Project & Templates** — Provision new projects from standard or custom templates (`unity projects new`)
 4. **Manage Packages & Pipeline** — Install Unity Pipeline package (`com.unity.pipeline`) and manage `Packages/manifest.json` (`unity pipeline install`)
@@ -45,24 +51,11 @@ The Unity 6 agent pipeline consists of 12 modular phases:
 
 ---
 
-## Skill Triggers & Action Keywords
-
-This skill is automatically activated when the user asks for any of the following Unity workflows:
-
-- **Environment & Onboarding**: `"Check my Unity environment"`, `"Run Unity doctor"`, `"Setup Unity for first time"`
-- **Project Creation**: `"Create a new Unity 6 project"`, `"Initialize URP project"`
-- **Testing**: `"Run Unity EditMode tests"`, `"Run PlayMode tests"`
-- **Building**: `"Build Standalone OSX binary"`, `"Build Android APK"`
-- **Profiling & Optimization**: `"Profile Unity performance"`, `"Check memory allocations"`
-- **MCP & Live Execution**: `"Configure Unity MCP"`, `"Run Unity live command"`
-
----
-
 ## Helper Scripts & C# Resources
 
 Pre-configured C# scripts and bash/python helpers are available:
 
-- **`scripts/guided_setup.sh`**: Pre-flight environment checker & guided interactive onboarding.
+- **`scripts/guided_setup.sh`**: Pre-flight environment checker & guided interactive onboarding (`/unity6`).
 - **`resources/Editor/PipelineProfilerCommands.cs`**: Native C# `[CliCommand]` for memory snapshots and RAM diagnostics.
 - **`resources/Editor/PipelineSettingsCommands.cs`**: Native C# `[CliCommand]` for ColorSpace and graphics setup.
 - **`scripts/bootstrap_project.sh`**: Auto-detects editor, creates project, installs Pipeline package, and verifies `manifest.json`.
@@ -77,7 +70,7 @@ Pre-configured C# scripts and bash/python helpers are available:
 
 ## Step-by-Step Instructions
 
-### Step 0: Environment Pre-Flight Checklist & Guided Setup
+### Step 0: Environment Pre-Flight Checklist & Guided Setup (`/unity6`)
 
 Run pre-flight environment diagnostics before initializing projects:
 
