@@ -1,13 +1,13 @@
 ---
 name: unity6
-description: Automate Unity 6 project initialization, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation (unity command eval), profiling, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, editor setup, project creation, pipeline, build automation, test runner, package installation, live eval, CliCommand, profiling, or agent workflows involving Unity Editor management.
+description: Automate Unity 6 project initialization, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation, Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
 ---
 
 # Unity 6 Automation & CLI Guide (Modern `unity` CLI & `com.unity.pipeline`)
 
 ## What This Skill Does
 
-Automates end-to-end Unity 6 project initialization, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), live REPL C# code evaluation (`unity command eval`), profiling analysis, and CI/CD workflow integration using the modern `unity` CLI (v1.0.0-beta.3 or later).
+Automates end-to-end Unity 6 project initialization, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), Model Context Protocol (`unity mcp`) integration for AI agents, live REPL C# code evaluation (`unity command`), status diagnostics (`unity status`), profiling analysis, and CI/CD workflow integration using the modern `unity` CLI (v1.0.0-beta.3 or later).
 
 **Beta Notice**
 
@@ -17,18 +17,19 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 
 ## Workflow Overview
 
-The Unity 6 agent pipeline consists of 10 modular phases:
+The Unity 6 agent pipeline consists of 11 modular phases:
 
 1. **Enumerate Installed Editors** — Detect available Unity editors and architectures (`unity editors --installed --json`)
 2. **Create Project & Templates** — Provision new projects from standard or custom templates (`unity projects new`)
 3. **Manage Packages & Pipeline** — Install Unity Pipeline package (`com.unity.pipeline`) and manage `Packages/manifest.json` (`unity pipeline install`)
-4. **Live Code Evaluation (`unity command eval`)** — Execute live C# expressions and scripts directly in a running Editor instance without recompiling (`unity command eval`, `unity command eval_file`)
-5. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal (`unity command <command-name>`)
-6. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
-7. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
-8. **Profiling & Optimization Analysis** — Run deep profiler sessions, native memory snapshots, and analyze CPU/GC/draw calls (`unity command profile-analyze`, `scripts/profile_performance.py`)
-9. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`scripts/parse_editor_log.py`, `scripts/clean_project.sh`)
-10. **Process & Pipeline Verification** — Monitor live editor PIDs, pipeline active status, and lockfiles (`unity pipeline list`)
+4. **Model Context Protocol (`unity mcp`)** — Configure MCP server and client integration for AI agents (`unity mcp configure antigravity`)
+5. **Live Code & Command Execution (`unity command`)** — Trigger commands on connected Editor or Player runtime instances (`unity command <command>`, `unity command --runtime <name>`)
+6. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal
+7. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
+8. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
+9. **Profiling & Optimization Analysis** — Run deep profiler sessions, native memory snapshots, and analyze CPU/GC/draw calls (`scripts/profile_performance.py`)
+10. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`scripts/parse_editor_log.py`, `scripts/clean_project.sh`)
+11. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
 
 ---
 
@@ -43,12 +44,43 @@ The Unity 6 agent pipeline consists of 10 modular phases:
 
 ---
 
-## Native Pipeline Commands (`com.unity.pipeline`)
+## Model Context Protocol Integration (`unity mcp`)
 
-The `com.unity.pipeline` package allows exposing C# static methods directly to the terminal using the `[CliCommand]` attribute:
+The modern `unity` CLI includes native MCP server capabilities for direct AI agent integration:
 
-### 1. Declaring Custom C# Pipeline Commands
+### 1. Configure Antigravity MCP Server
+```bash
+unity mcp configure antigravity
+```
+Writes the MCP server configuration entry directly to `/Users/<user>/.gemini/config/mcp_config.json`.
 
+### 2. Start MCP Stdio Server for Project
+```bash
+unity mcp --project-path /path/to/MyProject
+```
+
+### 3. List Supported MCP Clients
+```bash
+unity mcp configure --list
+```
+
+---
+
+## Native Pipeline Commands & Command Execution (`unity command`)
+
+### 1. Execute Commands on Connected Editor or Player Runtimes
+```bash
+# List all registered commands on connected Editor
+unity command
+
+# Execute a registered command on connected Editor
+unity command profile-analyze --platform Mobile
+
+# Execute command on a connected Player runtime process
+unity command --runtime MyGamePlayer profile-analyze
+```
+
+### 2. Register Custom C# Commands (`[CliCommand]`)
 In your Unity project (`Assets/Editor/` or `resources/Editor/`):
 
 ```csharp
@@ -65,45 +97,30 @@ public static class CustomPipelineCommands
         Debug.Log($"Analyzing performance for {platform}...");
         return "Analysis complete.";
     }
-
-    [CliCommand("set-color-space", "Set project active color space.")]
-    public static bool SetColorSpace(
-        [CliArg("space", "Linear or Gamma", Required = true)] string space)
-    {
-        PlayerSettings.colorSpace = space.Equals("Linear", System.StringComparison.OrdinalIgnoreCase) 
-            ? ColorSpace.Linear : ColorSpace.Gamma;
-        return true;
-    }
 }
-```
-
-### 2. Invoking Custom Commands from Terminal
-
-List registered custom commands exposed by the running Editor:
-```bash
-unity command
-```
-
-Execute custom commands:
-```bash
-unity command profile-analyze --platform Mobile
-unity command set-color-space --space Linear
 ```
 
 ---
 
-## Live Code Evaluation (`unity command eval`)
+## Live Status Monitoring (`unity status`)
 
-Execute live C# code directly inside a running Unity Editor instance without requiring domain reloads or recompiling:
+Inspect the live state of all connected Unity Editor instances:
 
-### 1. Evaluate Expression
 ```bash
-unity command eval "return Application.version;"
+unity status --json
 ```
 
-### 2. Execute C# Script File
-```bash
-unity command eval_file "path/to/script.cs"
+Output example:
+```json
+[
+  {
+    "port": 50123,
+    "project": "MyGame",
+    "version": "6000.7.0a3",
+    "pid": 45123,
+    "state": "Connected"
+  }
+]
 ```
 
 ---
@@ -154,13 +171,16 @@ unity pipeline install --project-path <path> --non-interactive
 
 ---
 
-### Step 4: Live Code Evaluation & Native Commands
+### Step 4: Configure Agent MCP Server & Command Execution
 
 ```bash
-# REPL Code Evaluation
-unity command eval "return UnityEngine.SystemInfo.graphicsDeviceName;"
+# Configure Antigravity MCP Server
+unity mcp configure antigravity
 
-# Native C# Pipeline Command
+# Check live Editor status
+unity status
+
+# Execute native pipeline command
 unity command profile-analyze --platform Mobile
 ```
 
@@ -198,9 +218,9 @@ unity build \
 - **Cause**: Custom `[CliCommand]` method is not static, or `com.unity.pipeline` is not installed.
 - **Fix**: Ensure method is `public static`, uses `[CliCommand]` attribute from `Unity.Pipeline.Commands`, and run `unity pipeline install`.
 
-### 2. `unity command eval` Security Token Required
-- **Cause**: Security restrictions on live code evaluation.
-- **Fix**: Pass security token parameter or run in automated mode: `unity open <project-path> -- -automated`.
+### 2. Editor in Safe Mode (Compilation Errors)
+- **Cause**: Project contains C# compilation errors.
+- **Fix**: Run `python3 unity6/scripts/parse_editor_log.py <project-path>/Logs/Editor.log` to pinpoint compilation errors.
 
 ---
 
