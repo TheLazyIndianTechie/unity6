@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-08-02
+
+### Added
+- ⏱️ **Profiling Data Parser (`scripts/profile_performance.py`)** — Parses Unity profiler logs for CPU frame time, GC allocations, draw calls, and estimates FPS against platform budgets (Mobile, Standalone, WebGL).
+- 🎮 **Automated Profiling Session Runner (`scripts/run_profiling_session.sh`)** — Executes headless game runs or PlayMode test suites with active profiler logging enabled.
+- 📋 **Profiling Evaluation Case** — Added `run-profiling-analysis` to `unity6/evals/evals.json`.
+
 ## [1.2.0] - 2026-08-02
 
 ### Added
@@ -19,16 +26,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.0] - 2026-08-02
 
 ### Added
-- 🚀 **Build Automation (`unity build`)** — Complete instructions & flags for building binaries across targets (macOS, Windows, Android, iOS, WebGL, Server)
-- 🧪 **Automated Testing Workflows (`unity test`)** — Support for EditMode & PlayMode test execution, filtering, and XML test results reporting
-- 📦 **Package & Dependency Management** — Instructions for managing dependencies in `Packages/manifest.json` and via CLI
-- 🛠️ **Executable Helper Scripts (`scripts/`)**:
-  - `scripts/bootstrap_project.sh`: Automated project creation & verification
-  - `scripts/build_project.sh`: Automated headless build runner
-  - `scripts/run_tests.sh`: Automated test runner with pass/fail evaluation
-- 📋 **Expanded Evaluation Cases** — Added evals for EditMode tests, PlayMode tests, standalone builds, and package management in `unity6/evals/evals.json`
-
-## [1.0.0] - 2024-08-02
-
-### Added
-- ✅ 4-step workflow: detect editors → create project → install pipeline → verify
+- 🚀 **Build Automation (`unity build`)** — Complete instructions & flags for building binaries across targets
