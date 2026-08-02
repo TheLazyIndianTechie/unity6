@@ -1,6 +1,14 @@
 # Unity6 Skill
 
+[![skills.sh](https://skills.sh/b/TheLazyIndianTechie/unity6)](https://skills.sh/TheLazyIndianTechie/unity6)
+
 Automate Unity 6 project setup workflows using the modern `unity` CLI. This skill enables agents to initialize new Unity projects end-to-end: check available editors, create projects from templates, install the Pipeline package, and verify the build environment.
+
+## Quick Install
+
+```bash
+npx skills add TheLazyIndianTechie/unity6
+```
 
 ## Features
 
@@ -56,6 +64,11 @@ Test cases and assertions in `unity6/evals/` — run manually with `unity` CLI o
 - Test automation (`unity test` command)
 - Advanced editor commands (asset/scene manipulation)
 - Project lifecycle management (close/quit editors)
+
+## Support
+
+- **GitHub:** [TheLazyIndianTechie/unity6](https://github.com/TheLazyIndianTechie/unity6)
+- **skills.sh:** [View on skills.sh](https://skills.sh/TheLazyIndianTechie/unity6)
 
 ## License
 
