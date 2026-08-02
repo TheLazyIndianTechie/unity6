@@ -1,6 +1,6 @@
 ---
 name: unity6
-description: Automate Unity 6 project initialization, environment pre-flight setup, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation (unity command eval), Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, /unity6, setup, doctor, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
+description: Automate Unity 6 project initialization, environment pre-flight setup, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation (unity command eval), Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, /unity6, /unity6:android, /unity6:android-optimize, /unity6:ios, /unity6:ios-optimize, /unity6:webgl, /unity6:webgl-optimize, /unity6:scene, /unity6:asset, /unity6:playmode, /unity6:package, /unity6:shader, setup, doctor, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
 ---
 
 # Unity 6 Automation & CLI Guide (Modern `unity` CLI & `com.unity.pipeline`)
@@ -27,9 +27,9 @@ Execute specialized sub-workflows via colon-delimited sub-commands or dashed sub
 | **`/unity6:playmode`** | Live PlayMode Control | `unity command eval "UnityEditor.EditorApplication.isPlaying = true;"` |
 | **`/unity6:package`** | PackageManager Control | `unity command eval "UnityEditor.PackageManager.Client.Add(\"com.unity.inputsystem\");"` |
 | **`/unity6:shader`** | Shader Variant Stripping| `unity command eval "return UnityEditor.ShaderUtil.GetShaderGlobalKeywords();"` |
-| **`/unity6:android-optimize`**| Android Target Setup | `unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"` |
-| **`/unity6:ios-optimize`** | iOS Metal / IL2CPP Setup| `unity command eval "PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);"` |
-| **`/unity6:webgl-optimize`** | WebGL WASM / Brotli Setup| `unity command eval "PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.WebGL, ManagedStrippingLevel.High);"` |
+| **`/unity6:android-optimize`** (or `/unity6:android`) | Android Target Setup | `unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"` |
+| **`/unity6:ios-optimize`** (or `/unity6:ios`) | iOS Metal / IL2CPP Setup| `unity command eval "PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);"` |
+| **`/unity6:webgl-optimize`** (or `/unity6:webgl`) | WebGL WASM / Brotli Setup| `unity command eval "PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.WebGL, ManagedStrippingLevel.High);"` |
 
 ---
 
@@ -124,7 +124,7 @@ The Unity 6 agent pipeline consists of 12 modular phases:
 7. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal (`unity command <command-name>`)
 8. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
 9. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
-10. **Native Platform & Feature Sub-Skills** — Execute pure native C# evaluation sub-skills (`/unity6:scene`, `/unity6:asset`, `/unity6:playmode`, `/unity6:package`, `/unity6:android-optimize`)
+10. **Native Platform & Feature Sub-Skills** — Execute pure native C# evaluation sub-skills (`/unity6:scene`, `/unity6:asset`, `/unity6:playmode`, `/unity6:package`, `/unity6:android-optimize`, `/unity6:android`)
 11. **Log Diagnostics & Refresh** — Query compilation errors live (`unity command eval`) and force database asset refresh
 12. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
 
