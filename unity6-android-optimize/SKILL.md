@@ -1,48 +1,43 @@
 ---
 name: unity6-android-optimize
-description: Specialized Unity 6 sub-skill for Android platform performance optimization. Use when the user requests Android-specific performance tuning, /unity6:android-optimize, /unity6-android-optimize, ASTC texture compression, ARM64 architecture, Vulkan graphics API, or mobile battery/thermal optimization.
+description: Specialized Unity 6 sub-skill for Android platform performance optimization using native unity CLI and unity command eval. Use when the user requests Android performance tuning, /unity6:android-optimize, ASTC texture compression, ARM64 architecture, Vulkan graphics API, or mobile battery/thermal optimization.
 ---
 
-# Unity 6 Android Optimization Guide (`/unity6:android-optimize`)
+# Unity 6 Android Pure Native Optimization Guide (`/unity6:android-optimize`)
 
 ## What This Sub-Skill Does
 
-Provides specialized Android performance tuning, build configuration, and optimization automation for Unity 6 mobile titles.
+Provides 100% native Android performance tuning, build configuration, and optimization automation directly via `unity command eval` and `unity build` without requiring external Python or shell scripts.
 
 ---
 
-## Sub-Skill Triggers
-- **`/unity6:android-optimize`**
-- **`/unity6-android-optimize`**
+## Pure Native `unity command eval` Commands
 
----
+Execute these C# expressions directly in the running Editor via `unity command eval`:
 
-## Key Android Optimizations
-
-1. **Target Architecture**: Enforce **ARM64** (`AndroidTargetArchitectures: 2`) for 64-bit Google Play compliance and CPU performance.
-2. **Texture Compression**: Use **ASTC 6x6** or **ASTC 8x8** for optimal VRAM memory footprint and GPU rendering speeds.
-3. **Graphics APIs**: Prioritize **Vulkan** with fallback to **OpenGLES3**.
-4. **Thermal Throttling & Battery**: Limit target framerate to **60 FPS** (`Application.targetFrameRate = 60`) to avoid mobile device overheating.
-5. **Garbage Collection**: Maintain **0B GC Allocations** per frame loop to prevent mobile stuttering.
-
----
-
-## Prerequisites
-
-- **Unity 6 Editor** with **Android Build Support** module installed (`unity install-modules -m android`)
-- **Android NDK/SDK**: Configured in Unity Editor settings
-
----
-
-## Step-by-Step Instructions
-
-### Step 1: Run Android Optimization Script
-
+### 1. Set Target Architecture to ARM64
 ```bash
-python3 unity6-android-optimize/scripts/optimize_android.py <project-path>
+unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"
 ```
 
-### Step 2: Build Android APK / AAB Headlessly
+### 2. Set ASTC Texture Compression
+```bash
+unity command eval "EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;"
+```
+
+### 3. Set Color Space to Linear
+```bash
+unity command eval "PlayerSettings.colorSpace = ColorSpace.Linear;"
+```
+
+### 4. Query Allocated RAM & Memory Footprint
+```bash
+unity command eval "return $\"Allocated RAM: {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / 1048576}MB, Mono Heap: {UnityEngine.Profiling.Profiler.GetMonoHeapSizeLong() / 1048576}MB\";"
+```
+
+---
+
+## Native Build Command
 
 ```bash
 unity build \
@@ -51,13 +46,3 @@ unity build \
   --output-path Builds/Android/MyGame.apk \
   --non-interactive
 ```
-
----
-
-## Error Scenarios
-
-### 1. Build Failed: Android Module Not Installed
-- **Fix**: Run `unity install-modules -m android -e 6000.7.0a3` to install Android Build Support.
-
-### 2. Google Play 64-bit Compliance Warning
-- **Fix**: Run `python3 unity6-android-optimize/scripts/optimize_android.py <project-path>` to force ARM64 architecture.

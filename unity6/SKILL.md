@@ -1,13 +1,13 @@
 ---
 name: unity6
-description: Automate Unity 6 project initialization, environment pre-flight setup, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation, Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, /unity6, setup, doctor, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
+description: Automate Unity 6 project initialization, environment pre-flight setup, package management, headless builds, automated testing, native pipeline C# commands ([CliCommand]), live REPL code evaluation (unity command eval), Model Context Protocol (MCP) server integration (unity mcp), editor status monitoring, and editor pipeline management with the Unity CLI. Use whenever the user mentions Unity, /unity6, setup, doctor, editor setup, project creation, pipeline, build automation, test runner, package installation, MCP, unity mcp, CliCommand, profiling, or agent workflows involving Unity Editor management.
 ---
 
 # Unity 6 Automation & CLI Guide (Modern `unity` CLI & `com.unity.pipeline`)
 
 ## What This Skill Does
 
-Automates end-to-end Unity 6 project initialization, environment pre-flight onboarding, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), Model Context Protocol (`unity mcp`) integration for AI agents, live REPL C# code evaluation (`unity command`), status diagnostics (`unity status`), profiling analysis, and CI/CD workflow integration using the modern `unity` CLI (v1.0.0-beta.3 or later).
+Automates end-to-end Unity 6 project initialization, environment pre-flight onboarding, dependency management, automated test execution, headless build automation, native `com.unity.pipeline` C# command execution (`[CliCommand]`), Model Context Protocol (`unity mcp`) integration for AI agents, live REPL C# code evaluation (`unity command eval`), status diagnostics (`unity status`), profiling analysis, and CI/CD workflow integration using the modern `unity` CLI (v1.0.0-beta.3 or later).
 
 **Beta Notice**
 
@@ -17,12 +17,10 @@ The `unity` CLI and `com.unity.pipeline` package are currently in beta (v1.0.0-b
 
 ## Slash Commands & Sub-Skill Shortcuts
 
-This skill repository includes modular **Sub-Skills** for target platform performance tuning:
-
-- **`/unity6`**: Main onboarding check (`scripts/guided_setup.sh`) & general project pipeline.
-- **`/unity6:android-optimize`** (or `/unity6-android-optimize`): Specialized Android optimization (ASTC 6x6, ARM64, Vulkan API, thermal throttling control).
-- **`/unity6:ios-optimize`** (or `/unity6-ios-optimize`): Specialized iOS optimization (Metal API, Xcode export, IL2CPP, Jetsam RAM budgets).
-- **`/unity6:webgl-optimize`** (or `/unity6-webgl-optimize`): Specialized WebGL optimization (WebAssembly WASM heap size, WebGPU fallback, Brotli compression).
+- **`/unity6`**: Main onboarding check (`unity doctor`, `unity auth status`, `unity license status`) & project pipeline.
+- **`/unity6:android-optimize`**: 100% native Android optimization via `unity command eval` (ARM64, ASTC 6x6, Vulkan API).
+- **`/unity6:ios-optimize`**: 100% native iOS optimization via `unity command eval` (Metal API, Xcode export, IL2CPP).
+- **`/unity6:webgl-optimize`**: 100% native WebGL optimization via `unity command eval` (WASM heap size, WebGPU fallback, Brotli compression).
 
 ---
 
@@ -30,17 +28,17 @@ This skill repository includes modular **Sub-Skills** for target platform perfor
 
 The Unity 6 agent pipeline consists of 12 modular phases:
 
-1. **Pre-Flight Environment & Onboarding (`/unity6`)** — Run diagnostic pre-flight checks for CLI, auth, license, and editors (`scripts/guided_setup.sh`, `unity doctor`)
+1. **Pre-Flight Environment & Onboarding (`/unity6`)** — Run native diagnostic pre-flight checks (`unity doctor`, `unity auth status`, `unity license status`)
 2. **Enumerate Installed Editors** — Detect available Unity editors and architectures (`unity editors --installed --json`)
 3. **Create Project & Templates** — Provision new projects from standard or custom templates (`unity projects new`)
 4. **Manage Packages & Pipeline** — Install Unity Pipeline package (`com.unity.pipeline`) and manage `Packages/manifest.json` (`unity pipeline install`)
 5. **Model Context Protocol (`unity mcp`)** — Configure MCP server and client integration for AI agents (`unity mcp configure antigravity`)
-6. **Live Code & Command Execution (`unity command`)** — Trigger commands on connected Editor or Player runtime instances (`unity command <command>`, `unity command --runtime <name>`)
-7. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal
+6. **Live Code & Command Execution (`unity command eval`)** — Trigger live C# code directly in connected Editor or Player runtime instances (`unity command eval`, `unity command --runtime <name>`)
+7. **Native Pipeline Commands (`[CliCommand]`)** — Register custom C# Editor methods using `[CliCommand]` and trigger them via terminal (`unity command <command-name>`)
 8. **Automated Testing** — Execute EditMode/PlayMode test suites and extract XML/JUnit reports (`unity test`)
 9. **Headless Build Automation** — Build binaries across target platforms using Build Profiles (`unity build`)
-10. **Profiling & Platform Sub-Skills** — Execute platform optimization sub-skills (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`)
-11. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`scripts/parse_editor_log.py`, `scripts/clean_project.sh`)
+10. **Native Platform Optimizations** — Execute pure native C# evaluation sub-skills (`/unity6:android-optimize`, `/unity6:ios-optimize`, `/unity6:webgl-optimize`)
+11. **Log Diagnostics & Cleanup** — Parse `Editor.log` for errors and purge build caches (`unity command eval`, `clean_project.sh`)
 12. **Status & Process Control** — Monitor live Editor PIDs, ports, and pipeline status (`unity status`, `unity pipeline list`)
 
 ---
@@ -56,37 +54,54 @@ The Unity 6 agent pipeline consists of 12 modular phases:
 
 ---
 
-## Helper Scripts & Sub-Skill Resources
-
-- **`unity6/scripts/guided_setup.sh`**: Pre-flight environment checker & guided interactive onboarding (`/unity6`).
-- **`unity6-android-optimize/scripts/optimize_android.py`**: Android ARM64 and ASTC texture optimization script (`/unity6:android-optimize`).
-- **`unity6/resources/Editor/PipelineProfilerCommands.cs`**: Native C# `[CliCommand]` for memory snapshots and RAM diagnostics.
-- **`unity6/resources/Editor/PipelineSettingsCommands.cs`**: Native C# `[CliCommand]` for ColorSpace and graphics setup.
-- **`unity6/scripts/bootstrap_project.sh`**: Auto-detects editor, creates project, installs Pipeline package, and verifies `manifest.json`.
-- **`unity6/scripts/build_project.sh`**: Headless build runner with platform targets and output paths.
-- **`unity6/scripts/run_tests.sh`**: Executes EditMode/PlayMode unit/integration tests and checks results.
-- **`unity6/scripts/profile_performance.py`**: Parses profiler logs for CPU frame time, GC allocations, and draw calls against platform budgets.
-- **`unity6/scripts/parse_editor_log.py`**: Parses `Editor.log` for compilation errors, warnings, and Safe Mode triggers.
-- **`unity6/scripts/clean_project.sh`**: Purges temporary caches (`Temp/`, `Logs/`, lockfiles, and optionally `Library/`).
-- **`unity6/templates/unity-ci.yml`**: Reusable GitHub Actions workflow for PR testing and release builds.
-
----
-
 ## Step-by-Step Instructions
 
 ### Step 0: Environment Pre-Flight Checklist & Guided Setup (`/unity6`)
 
 ```bash
-./unity6/scripts/guided_setup.sh
+unity doctor
+unity auth status
+unity license status
+unity editors --installed --json
 ```
 
 ---
 
-### Step 1: Execute Platform Sub-Skill Optimization
+### Step 1: Execute Native Platform Optimization via `unity command eval`
 
 ```bash
-# Android Optimization
-python3 unity6-android-optimize/scripts/optimize_android.py <project-path>
+# Android ARM64 Architecture
+unity command eval "PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;"
+
+# Android ASTC Texture Compression
+unity command eval "EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;"
+
+# Set Color Space to Linear
+unity command eval "PlayerSettings.colorSpace = ColorSpace.Linear;"
+```
+
+---
+
+### Step 2: Create a Project from a Template
+
+```bash
+unity projects new <project-name> \
+  --editor-version <version> \
+  --template <template-id> \
+  --path <parent-directory> \
+  --non-interactive
+```
+
+---
+
+### Step 3: Automated Testing (`unity test`) & Building (`unity build`)
+
+```bash
+# Run EditMode Tests
+unity test --project-path <path> --test-platform EditMode --test-results TestResults/results.xml --non-interactive
+
+# Build Standalone Binary
+unity build --project-path <path> --build-target StandaloneOSX --output-path Builds/OSX/Game.app --non-interactive
 ```
 
 ---
@@ -97,9 +112,9 @@ python3 unity6-android-optimize/scripts/optimize_android.py <project-path>
 - **Diagnosis**: Command `unity` is not found in PATH.
 - **Fix**: Run `npm install -g @unity/cli` or download binary from https://docs.unity.com/cli.
 
-### 2. Missing Platform Support Module
-- **Diagnosis**: Build target (Android/iOS/WebGL) is not installed.
-- **Fix**: Run `unity install-modules -m <module-name>` (e.g., `unity install-modules -m android`).
+### 2. Not Authenticated / License Missing
+- **Diagnosis**: `unity auth status` or `unity license status` returns false.
+- **Fix**: Run `unity auth login` to authenticate, then `unity license activate`.
 
 ---
 
